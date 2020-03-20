@@ -1,29 +1,16 @@
-# README #
+# Clinspire | Report Service Client
 
-This README would normally document whatever steps are necessary to get your application up and running.
+The client library to use the Clinspire Report Service.
 
-### What is this repository for? ###
+## Requirements
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+* PHP >= 5.6
+* Composer >= 1.8
 
-### How do I get set up? ###
+## Development - Getting Started
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+See the [CONTRIBUTING](CONTRIBUTING.md) file.
 
-### Contribution guidelines ###
+## Changelog
 
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+See the [CHANGELOG](CHANGELOG.md) file.

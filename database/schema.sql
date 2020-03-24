@@ -1,0 +1,55 @@
+--
+-- tblreports
+--
+DROP TABLE IF EXISTS `tblreports`;
+CREATE TABLE IF NOT EXISTS `tblreports`
+(
+    `id` bigint(20) unsigned auto_increment,
+    `uuid` varchar (36) not null,
+    `name` varchar(255) not null,
+    `language` enum('R') default 'R' not null,
+    `language_version` varchar(50) default '3.6.3' not null,
+    `configuration` json not null,
+    `active` boolean default 0 not null,
+    `created_at` datetime default CURRENT_TIMESTAMP not null,
+    `created_by` bigint(20) not null,
+    `updated_at` datetime default null null,
+    `updated_by` bigint(20) default null null,
+    PRIMARY KEY (`id`)
+) ENGINE=INNODB;
+
+CREATE UNIQUE INDEX `uindex__tblreports_uuid` ON `tblreports` (`uuid`);
+CREATE UNIQUE INDEX `uindex__tblreports_name` ON `tblreports` (`name`);
+CREATE INDEX `index__tblreports_language` ON tblreports (`language`);
+CREATE INDEX `index__tblreports_active` ON tblreports (`active`);
+
+--
+-- tblreport_jobs
+--
+DROP TABLE IF EXISTS `tblreport_jobs`;
+CREATE TABLE IF NOT EXISTS `tblreport_jobs`
+(
+    `id` bigint(20) unsigned auto_increment,
+    `uuid` varchar (36) not null,
+    `report_id` bigint(20) unsigned not null,
+    `type` enum('UNKNOWN', 'BUILD', 'PACKAGES', 'START', 'STATUS', 'STOP', 'DELETE-JOB', 'DELETE-IMAGE') default 'UNKNOWN' not null,
+    `state` enum('UNKNOWN', 'CREATED', 'RUNNING', 'FINISHED', 'FAILED') default 'UNKNOWN' not null,
+    `request` json not null,
+    `response` json default null null,
+    `messages` text default null null,
+    `created_at` datetime default CURRENT_TIMESTAMP not null,
+    `created_by` bigint(20) not null,
+    `updated_at` datetime default null null,
+    `updated_by` bigint(20) default null null,
+    `startet_at` datetime default null null,
+    `finished_at` datetime default null null,
+    PRIMARY KEY (`id`),
+    FOREIGN KEY (`report_id`) references `tblreports` (`id`)
+        on delete cascade
+        on update cascade
+) ENGINE=INNODB;
+
+CREATE UNIQUE INDEX `uindex__tblreport_jobs_uuid` ON `tblreport_jobs` (`uuid`);
+CREATE INDEX `index__tblreport_jobs_report` ON tblreport_jobs (`report_id`);
+CREATE INDEX `index__tblreport_jobs_type` ON tblreport_jobs (`type`);
+CREATE INDEX `index__tblreport_jobs_state` ON tblreport_jobs (`state`);

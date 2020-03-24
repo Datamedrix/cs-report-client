@@ -31,8 +31,6 @@ return PhpCsFixer\Config::create()
   ->setFinder(
     PhpCsFixer\Finder::create()
       ->in(__DIR__ . '/src')
-      ->in(__DIR__ . '/tests')
-
       // Note: The pattern is seen relative from one of the `->in()`
       // directories. And works for files too this way.
       //->notPath('exampleDirectory/exampleSubDirectory/')

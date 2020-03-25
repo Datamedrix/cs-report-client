@@ -3,7 +3,7 @@
 namespace DMX\Clinspire\Report\Client\Models\Concerns;
 
 use Ramsey\Uuid\Uuid;
-use DMX\Clinspire\Report\Client\Models\Report;
+use Illuminate\Database\Eloquent\Model as EloquentModel;
 
 trait HasAdditionalUUID
 {
@@ -14,7 +14,7 @@ trait HasAdditionalUUID
      */
     public static function bootHasAdditionalUUID()
     {
-        static::creating(function (Report $model) {
+        static::creating(function (EloquentModel $model) {
             if (empty($model->uuid)) {
                 $model->uuid = Uuid::uuid4();
             }

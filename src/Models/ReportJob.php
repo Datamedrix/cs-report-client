@@ -3,6 +3,7 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
+use DMX\Clinspire\Report\Client\Websocket\Request;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
 use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
@@ -16,7 +17,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property Report      $report
  * @property string      $type
  * @property string      $state
- * @property array       $request
+ * @property array|null  $request
  * @property array|null  $response
  * @property string|null $messages
  * @property Carbon      $created_at
@@ -25,6 +26,18 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property int|null    $updated_by
  * @property Carbon|null $started_at
  * @property Carbon|null $finished_at
+ *
+ * Methods
+ *
+ * @method static ReportJob|null find(int $id, array $columns = ['*'])
+ * @method static ReportJob findOrFail(int $id, array $columns = ['*'])
+ * @method static ReportJob findOrNew(int $id, array $columns = ['*'])
+ * @method static \Illuminate\Database\Eloquent\Collection|ReportJob[] findMany(\Illuminate\Contracts\Support\Arrayable|array $ids, array $columns = ['*'])
+ * @method static ReportJob firstOrNew(array $attributes, array $values = [])
+ * @method static ReportJob firstOrCreate(array $attributes, array $values = [])
+ * @method static ReportJob firstOrFail(array $columns = ['*'])
+ * @method static ReportJob firstOr(array $columns = ['*'], \Closure $callback = null)
+ * @method static ReportJob updateOrCreate(array $attributes, array $values = [])
  */
 class ReportJob extends EloquentModel
 {
@@ -34,6 +47,14 @@ class ReportJob extends EloquentModel
      * {@inheritdoc}
      */
     protected $table = 'tblreport_jobs';
+
+    const STATUS_UNKNOWN = 'unknown';
+    const STATUS_CREATED = 'created';
+    const STATUS_RUNNING = 'running';
+    const STATUS_FINISHED = 'finished';
+    const STATUS_FAILED = 'failed';
+
+    const availableJobTypes = Request::availableJobTypes;
 
     /**
      * {@inheritdoc}

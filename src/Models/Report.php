@@ -22,6 +22,18 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property Carbon|null            $updated_at
  * @property int|null               $updated_by
  * @property Collection|ReportJob[] $jobs
+ *
+ * Methods
+ *
+ * @method static Report|null find(int $id, array $columns = ['*'])
+ * @method static Report findOrFail(int $id, array $columns = ['*'])
+ * @method static Report findOrNew(int $id, array $columns = ['*'])
+ * @method static \Illuminate\Database\Eloquent\Collection|Report[] findMany(\Illuminate\Contracts\Support\Arrayable|array $ids, array $columns = ['*'])
+ * @method static Report firstOrNew(array $attributes, array $values = [])
+ * @method static Report firstOrCreate(array $attributes, array $values = [])
+ * @method static Report firstOrFail(array $columns = ['*'])
+ * @method static Report firstOr(array $columns = ['*'], \Closure $callback = null)
+ * @method static Report updateOrCreate(array $attributes, array $values = [])
  */
 class Report extends EloquentModel
 {

@@ -1,0 +1,64 @@
+<?php
+
+namespace DMX\Clinspire\Report\Client\Websocket;
+
+use Illuminate\Support\Arr;
+
+class ResponseFactory
+{
+    /**
+     * @param string $jsonString
+     *
+     * @return Response
+     */
+    public static function createFromJsonString($jsonString)
+    {
+        if (empty($jsonString)) {
+            return new Response('?', '?', '?', '?');
+        }
+
+        $data = json_decode($jsonString, true);
+        if ($data === null) {
+            throw new \RuntimeException('[' . json_last_error() . '] ' . json_last_error_msg());
+        }
+
+        $data = array_merge(
+            [
+                'job_id' => null,
+                'job_type' => null,
+                'study_id' => null,
+                'report_name' => null,
+                'meta' => [],
+                'exit_code' => null,
+                'status' => [
+                    'request' => null,
+                    'queue' => null,
+                    'start' => null,
+                    'stop' => null,
+                    'end' => null,
+                    'delete' => null,
+                ],
+                'logs' => [
+                    'info' => [],
+                    'warnings' => [],
+                    'error' => [],
+                ],
+            ],
+            $data
+        );
+
+        $response = new Response(
+            $data['job_id'],
+            $data['job_type'],
+            $data['study_id'],
+            $data['report_name'],
+            Arr::wrap($data['meta'])
+        );
+
+        return $response
+            ->setExitCode($data['exit_code'])
+            ->setStatus($data['status'])
+            ->setLogs($data['logs'])
+        ;
+    }
+}

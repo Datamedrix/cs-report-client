@@ -2,15 +2,20 @@
 
 namespace DMX\Clinspire\Report\Client\Websocket\Requests;
 
-use DMX\Clinspire\Report\Client\Websocket\ARequest;
+use DMX\Clinspire\Report\Client\Websocket\Request;
 
-class StartRequest extends ARequest
+class StartRequest extends Request
 {
     /**
      * StartRequest constructor.
+     *
+     * @param string      $jobId
+     * @param string      $studyId
+     * @param string|null $reportName
+     * @param array       $metaData
      */
-    public function __construct()
+    public function __construct($jobId, $studyId, $reportName = null, array $metaData = [])
     {
-        parent::__construct(self::JOB_TYPE_START);
+        parent::__construct($jobId, self::JOB_TYPE_START, $studyId, $reportName, $metaData);
     }
 }

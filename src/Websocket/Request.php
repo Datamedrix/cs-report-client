@@ -1,0 +1,43 @@
+<?php
+
+namespace DMX\Clinspire\Report\Client\Websocket;
+
+class Request extends AMessage
+{
+    const JOB_TYPE_BUILD = 'build';
+    const JOB_TYPE_PACKAGES = 'packages';
+    const JOB_TYPE_START = 'start';
+    const JOB_TYPE_STATUS = 'status';
+    const JOB_TYPE_STOP = 'stop';
+    const JOB_TYPE_DELETE_JOB = 'delete-job';
+    const JOB_TYPE_DELETE_IMAGE = 'delete-image';
+
+    const availableJobTypes = [
+        self::JOB_TYPE_BUILD,
+        self::JOB_TYPE_PACKAGES,
+        self::JOB_TYPE_START,
+        self::JOB_TYPE_STATUS,
+        self::JOB_TYPE_STOP,
+        self::JOB_TYPE_DELETE_JOB,
+        self::JOB_TYPE_DELETE_IMAGE,
+    ];
+
+    /**
+     * Request constructor.
+     *
+     * @param $jobId
+     * @param $jobType
+     * @param $studyId
+     * @param null  $reportName
+     * @param array $metaData
+     */
+    public function __construct($jobId, $jobType, $studyId, $reportName = null, array $metaData = [])
+    {
+        $jobType = trim((string) $jobType);
+        if (!in_array($jobType, self::availableJobTypes)) {
+            throw new \BadMethodCallException('The designated job type "' . $jobType . '" is not recognised.');
+        }
+
+        parent::__construct($jobId, $jobType, $studyId, $reportName, $metaData);
+    }
+}

@@ -34,6 +34,18 @@ abstract class AMessage implements Jsonable, Arrayable
     protected $metaData = [];
 
     /**
+     * @var array
+     */
+    protected $status = [
+        'request' => null,
+        'queue' => null,
+        'start' => null,
+        'stop' => null,
+        'end' => null,
+        'delete' => null,
+    ];
+
+    /**
      * AMessage constructor.
      *
      * @param string      $jobId
@@ -154,6 +166,36 @@ abstract class AMessage implements Jsonable, Arrayable
     }
 
     /**
+     * @param array $status
+     *
+     * @return $this
+     */
+    public function setStatus(array $status = [])
+    {
+        $this->status = array_merge(
+            [
+                'request' => null,
+                'queue' => null,
+                'start' => null,
+                'stop' => null,
+                'end' => null,
+                'delete' => null,
+            ],
+            Arr::wrap($status)
+        );
+
+        return $this;
+    }
+
+    /**
+     * @return array
+     */
+    public function getStatus()
+    {
+        return $this->status;
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function toArray()
@@ -164,6 +206,7 @@ abstract class AMessage implements Jsonable, Arrayable
             'study_id' => $this->getStudyId(),
             'report_name' => $this->getReportName(),
             'meta' => $this->getMetaData(),
+            'status' => $this->getStatus(),
         ];
     }
 

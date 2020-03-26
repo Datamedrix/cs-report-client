@@ -41,7 +41,7 @@ class ResponseFactory
                 'logs' => [
                     'info' => [],
                     'warnings' => [],
-                    'error' => [],
+                    'errors' => [],
                 ],
             ],
             $data

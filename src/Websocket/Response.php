@@ -14,18 +14,6 @@ class Response extends AMessage
     /**
      * @var array
      */
-    protected $status = [
-        'request' => null,
-        'queue' => null,
-        'start' => null,
-        'stop' => null,
-        'end' => null,
-        'delete' => null,
-    ];
-
-    /**
-     * @var array
-     */
     protected $logs = [
         'info' => [],
         'warnings' => [],
@@ -53,36 +41,6 @@ class Response extends AMessage
     }
 
     /**
-     * @param array $status
-     *
-     * @return $this
-     */
-    public function setStatus(array $status = [])
-    {
-        $this->status = array_merge(
-            [
-                'request' => null,
-                'queue' => null,
-                'start' => null,
-                'stop' => null,
-                'end' => null,
-                'delete' => null,
-            ],
-            Arr::wrap($status)
-        );
-
-        return $this;
-    }
-
-    /**
-     * @return array
-     */
-    public function getStatus()
-    {
-        return $this->status;
-    }
-
-    /**
      * @param array $logs
      *
      * @return $this
@@ -93,7 +51,7 @@ class Response extends AMessage
             [
                 'info' => [],
                 'warnings' => [],
-                'error' => [],
+                'errors' => [],
             ],
             Arr::wrap($logs)
         );
@@ -106,7 +64,7 @@ class Response extends AMessage
      */
     public function getLogs()
     {
-        return $this->status;
+        return $this->logs;
     }
 
     /**
@@ -114,16 +72,14 @@ class Response extends AMessage
      */
     public function toArray()
     {
-        return [
-            'job_id' => $this->getJobId(),
-            'job_type' => $this->getJobType(),
-            'study_id' => $this->getStudyId(),
-            'report_name' => $this->getReportName(),
-            'meta' => $this->getMetaData(),
-            'exit_code' => $this->getExitCode(),
-            'status' => $this->getStatus(),
-            'logs' => $this->getLogs(),
-        ];
+        return array_merge(
+            parent::toArray(),
+            [
+                'exit_code' => $this->getExitCode(),
+                'status' => $this->getStatus(),
+                'logs' => $this->getLogs(),
+            ]
+        );
     }
 
     /**
@@ -131,7 +87,7 @@ class Response extends AMessage
      */
     public function hasErrors()
     {
-        return $this->getExitCode() !== 0 || !empty($this->getLogs()['error']);
+        return $this->getExitCode() !== 0 || !empty($this->getLogs()['errors']);
     }
 
     /**
@@ -139,6 +95,11 @@ class Response extends AMessage
      */
     public function getErrors()
     {
-        return Arr::wrap($this->getLogs()['error']);
+        $errors = [];
+        foreach (Arr::wrap($this->getLogs()['errors']) as $error) {
+            $errors[] = $error[1];
+        }
+
+        return $errors;
     }
 }

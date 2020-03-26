@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use WebSocket\Client as WebSocketClient;
 use DMX\Clinspire\Report\Client\Models\ReportJob;
+use DMX\Clinspire\Report\Client\Handling\Dispatched;
 use DMX\Clinspire\Report\Client\Websocket\RequestFactory;
 use DMX\Clinspire\Report\Client\Websocket\ResponseFactory;
 
@@ -48,6 +49,8 @@ class Dispatcher
      * @param ReportJob $job
      * @param bool      $forceRun
      *
+     * @return Dispatched
+     *
      * @throws \Throwable
      */
     public function runJob(ReportJob $job, $forceRun = false)
@@ -65,27 +68,39 @@ class Dispatcher
 
         $job->state = ReportJob::STATUS_RUNNING;
         $job->updated_by = -2;
-        $job->request = $request->toJson();
+        $job->request = $request->toArray();
         $job->started_at = Carbon::now();
+        $job->finished_at = null;
+        $job->response = null;
+        $job->messages = null;
         $job->saveOrFail();
 
+        $response = null;
+        $successfullyDispatched = false;
+        $errors = [];
         try {
             $this->wsClient()->send($request->toJson());
             $response = ResponseFactory::createFromJsonString($this->wsClient()->receive());
+            $job->response = $response->toArray();
+            $successfullyDispatched = true;
 
             if ($response->hasErrors()) {
                 $job->state = ReportJob::STATUS_FAILED;
-                $job->messages = print_r($response->getErrors(), true);
+                $job->messages = implode(' | ', $response->getErrors());
+                $errors = $response->getErrors();
             } else {
                 $job->state = ReportJob::STATUS_FINISHED;
-                $job->response = $response->toJson();
             }
         } catch (\Exception $exception) {
+            $successfullyDispatched = false;
             $job->state = ReportJob::STATUS_FAILED;
             $job->messages = $exception->getMessage();
+            $errors[] = $exception->getMessage();
         }
 
         $job->finished_at = Carbon::now();
         $job->saveOrFail();
+
+        return new Dispatched($successfullyDispatched, $response, $errors);
     }
 }

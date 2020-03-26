@@ -2,6 +2,8 @@
 
 namespace DMX\Clinspire\Report\Client\Websocket;
 
+use Carbon\Carbon;
+
 class Request extends AMessage
 {
     const JOB_TYPE_BUILD = 'build';
@@ -39,5 +41,16 @@ class Request extends AMessage
         }
 
         parent::__construct($jobId, $jobType, $studyId, $reportName, $metaData);
+
+        $this->setStatus(
+            [
+                'request' => Carbon::now()->toIso8601String(),
+                'queue' => null,
+                'start' => null,
+                'stop' => null,
+                'end' => null,
+                'delete' => null,
+            ]
+        );
     }
 }

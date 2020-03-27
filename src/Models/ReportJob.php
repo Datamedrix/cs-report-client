@@ -13,8 +13,8 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  *
  * @property int         $id
  * @property string      $uuid
- * @property int         $report_id
- * @property Report      $report
+ * @property int|null    $report_id
+ * @property Report|null $report
  * @property string      $type
  * @property string      $state
  * @property array|null  $request

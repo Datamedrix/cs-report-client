@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS `tblreport_jobs`
 (
     `id` bigint(20) unsigned auto_increment,
     `uuid` varchar (36) not null,
-    `report_id` bigint(20) unsigned not null,
+    `report_id` bigint(20) unsigned null,
     `type` enum('unknown', 'build', 'packages', 'start', 'status', 'stop', 'delete-job', 'delete-image') default 'unknown' not null,
     `state` enum('unknown', 'created', 'running', 'finished', 'failed') default 'unknown' not null,
     `request` json default null null,

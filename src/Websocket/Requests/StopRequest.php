@@ -1,0 +1,21 @@
+<?php
+
+namespace DMX\Clinspire\Report\Client\Websocket\Requests;
+
+use DMX\Clinspire\Report\Client\Websocket\Request;
+
+class StopRequest extends Request
+{
+    /**
+     * StopRequest constructor.
+     *
+     * @param string      $jobId
+     * @param string      $studyId
+     * @param string|null $reportName
+     * @param array       $metaData
+     */
+    public function __construct($jobId, $studyId, $reportName = null, array $metaData = [])
+    {
+        parent::__construct($jobId, self::JOB_TYPE_STOP, $studyId, $reportName, $metaData);
+    }
+}

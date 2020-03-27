@@ -2,12 +2,14 @@
 
 namespace DMX\Clinspire\Report\Client\Websocket;
 
-use Illuminate\Support\Arr;
 use DMX\Clinspire\Report\Client\Models\ReportJob;
+use DMX\Clinspire\Report\Client\Websocket\Requests\StopRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\BuildRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\StartRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\StatusRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\PackagesRequest;
+use DMX\Clinspire\Report\Client\Websocket\Requests\DeleteJobRequest;
+use DMX\Clinspire\Report\Client\Websocket\Requests\DeleteImageRequest;
 
 class RequestFactory
 {
@@ -32,8 +34,17 @@ class RequestFactory
             case Request::JOB_TYPE_STATUS:
                 return new StatusRequest($jobId, $studyId, $reportName, $metaData);
                 break;
+            case Request::JOB_TYPE_STOP:
+                return new StopRequest($jobId, $studyId, $reportName, $metaData);
+                break;
             case Request::JOB_TYPE_PACKAGES:
                 return new PackagesRequest($jobId, $studyId, $reportName, $metaData);
+                break;
+            case Request::JOB_TYPE_DELETE_JOB:
+                return new DeleteJobRequest($jobId, $studyId, $reportName, $metaData);
+                break;
+            case Request::JOB_TYPE_DELETE_IMAGE:
+                return new DeleteImageRequest($jobId, $studyId, $reportName, $metaData);
                 break;
             default:
                 throw new \BadMethodCallException('The designated job type "' . $jobType . '" is not recognised.');
@@ -53,8 +64,8 @@ class RequestFactory
             $job->uuid,
             $job->type,
             $studyId,
-            $job->report->uuid,
-            Arr::wrap($job->report->configuration)
+            $job->report !== null ? $job->report->uuid : null,
+            $job->report !== null ? $job->report->getJobMetaData() : null
         );
     }
 }

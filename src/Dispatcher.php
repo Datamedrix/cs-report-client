@@ -56,7 +56,7 @@ class Dispatcher
     public function runJob(ReportJob $job, $forceRun = false)
     {
         $report = $job->report;
-        if ($report->active === false) {
+        if ($forceRun === false && $report !== null && $report->active === false) {
             throw new \RuntimeException('Unable to run the designated job, because the related report is inactive.');
         }
 

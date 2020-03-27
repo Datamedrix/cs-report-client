@@ -20,6 +20,7 @@ class BuildRequest extends Request
             [
                 'file_name' => null,
                 'language' => null,
+                'language_version' => null,
                 'output_type' => null,
                 'packages' => [
                     'cran' => [],

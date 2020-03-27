@@ -122,7 +122,7 @@ abstract class AMessage implements Jsonable, Arrayable
      */
     public function getStudyId()
     {
-        $this->studyId;
+        return $this->studyId;
     }
 
     /**
@@ -142,7 +142,7 @@ abstract class AMessage implements Jsonable, Arrayable
      */
     public function getReportName()
     {
-        $this->reportName;
+        return $this->reportName;
     }
 
     /**
@@ -152,7 +152,13 @@ abstract class AMessage implements Jsonable, Arrayable
      */
     public function setMetaData(array $meta = [])
     {
-        $this->metaData = Arr::wrap($meta);
+        $this->metaData = array_merge(
+            [
+                'language' => null,
+                'language_version' => null,
+            ],
+            Arr::wrap($meta)
+        );
 
         return $this;
     }

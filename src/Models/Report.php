@@ -3,6 +3,7 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
+use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
 use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
@@ -82,5 +83,19 @@ class Report extends EloquentModel
     public function jobs()
     {
         return $this->hasMany(ReportJob::class);
+    }
+
+    /**
+     * @return array
+     */
+    public function getJobMetaData()
+    {
+        return array_merge(
+            Arr::wrap($this->configuration),
+            [
+                'language' => $this->language,
+                'language_version' => $this->language_version,
+            ]
+        );
     }
 }

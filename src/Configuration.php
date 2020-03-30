@@ -19,12 +19,17 @@ class Configuration extends IlluminateConfigRepository
                     'uri' => 'ws://localhost:8765/',
                     'options' => [],
                 ],
-                // path definitions
+
                 'fileShare' => [
-                    // base path where the report scripts should be copied
-                    'scripts' => null,
-                    // base path where the output file(s) are located
-                    'results' => null,
+                    // path to the shared directory where all report files should be located
+                    'rootPath' => null,
+                    'nameTemplates' => [
+                        'data' => 'data',
+                        // base path where the report scripts should be copied to
+                        'scripts' => '{studyId}/report_scripts/{reportName}',
+                        // base path where the output file(s) are located
+                        'results' => '{studyId}/report_results/{reportName}/{jobId}',
+                    ],
                 ],
             ],
             $items

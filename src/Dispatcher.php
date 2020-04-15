@@ -80,17 +80,25 @@ class Dispatcher
         $errors = [];
         try {
             $this->wsClient()->send($request->toJson());
-            $response = ResponseFactory::createFromJsonString($this->wsClient()->receive());
-            $job->response = $response->toArray();
-            $successfullyDispatched = true;
 
-            if ($response->hasErrors()) {
-                $job->state = ReportJob::STATUS_FAILED;
-                $job->messages = implode(' | ', $response->getErrors());
-                $errors = $response->getErrors();
-            } else {
-                $job->state = ReportJob::STATUS_FINISHED;
-            }
+            $finished = false;
+            do {
+                $response = ResponseFactory::createFromJsonString($this->wsClient()->receive());
+                $job->response = $response->toArray();
+                $successfullyDispatched = true;
+
+                if ($response->hasErrors()) {
+                    $job->state = ReportJob::STATUS_FAILED;
+                    $job->messages = implode(' | ', $response->getErrors());
+                    $errors = $response->getErrors();
+                    $finished = true;
+                } else {
+                    if (!empty($response->getStatus()['end'])) {
+                        $job->state = ReportJob::STATUS_FINISHED;
+                        $finished = true;
+                    }
+                }
+            } while ($finished === false);
         } catch (\Exception $exception) {
             $successfullyDispatched = false;
             $job->state = ReportJob::STATUS_FAILED;

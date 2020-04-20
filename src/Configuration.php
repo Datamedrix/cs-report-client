@@ -17,14 +17,16 @@ class Configuration extends IlluminateConfigRepository
             [
                 'websocket' => [
                     'uri' => 'ws://localhost:8765/',
-                    'options' => [],
+                    'options' => [
+                        'timeout' => 600, // in seconds
+                    ],
                 ],
 
                 'fileShare' => [
                     // path to the shared directory where all report files should be located
                     'rootPath' => null,
                     'nameTemplates' => [
-                        'data' => 'data',
+                        'data' => '{studyId}/data',
                         // base path where the report scripts should be copied to
                         'scripts' => '{studyId}/report_scripts/{reportName}',
                         // base path where the output file(s) are located

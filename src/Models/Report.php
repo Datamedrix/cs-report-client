@@ -17,6 +17,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property string                 $language
  * @property string                 $language_version
  * @property array                  $configuration
+ * @property string                 $status
  * @property bool                   $active
  * @property Carbon                 $created_at
  * @property int                    $created_by
@@ -39,6 +40,11 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
 class Report extends EloquentModel
 {
     use HasAdditionalUUID;
+
+    const STATUS_DRAFT = 'draft';
+    const STATUS_BUILDING = 'building';
+    const STATUS_FINISHED = 'finished';
+    const STATUS_FAILED = 'failed';
 
     const LANG_R = 'R';
 
@@ -67,6 +73,7 @@ class Report extends EloquentModel
         'language' => 'string',
         'language_version' => 'string',
         'configuration' => 'json',
+        'status' => 'string',
         'active' => 'bool',
         'created_by' => 'int',
         'updated_by' => 'int',

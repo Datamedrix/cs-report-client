@@ -23,6 +23,11 @@ class Dispatcher
     private $config;
 
     /**
+     * @var bool
+     */
+    protected $async = false;
+
+    /**
      * Dispatcher constructor.
      *
      * @param Configuration $config
@@ -30,6 +35,26 @@ class Dispatcher
     public function __construct(Configuration $config)
     {
         $this->config = $config;
+    }
+
+    /**
+     * @return $this
+     */
+    public function async()
+    {
+        $this->async = true;
+
+        return $this;
+    }
+
+    /**
+     * @return $this
+     */
+    public function await()
+    {
+        $this->async = false;
+
+        return $this;
     }
 
     /**
@@ -100,7 +125,12 @@ class Dispatcher
                             $errors = $response->getErrors();
                             $finished = true;
                         } else {
-                            if (!empty($response->getStatus()['end']) && strtolower($response->getStatus()['end']) !== 'none') {
+                            if (!$this->isStatusEmpty($response->getStatus(), 'queue') && $this->isStatusEmpty($response->getStatus(), 'end')) {
+                                $job->status = ReportJob::STATUS_RUNNING;
+                                $finished = $this->async;
+                            }
+
+                            if (!$this->isStatusEmpty($response->getStatus(), 'end')) {
                                 $job->status = ReportJob::STATUS_FINISHED;
                                 $finished = true;
                             }
@@ -116,9 +146,22 @@ class Dispatcher
         }
         $this->wsClient()->close();
 
-        $job->finished_at = Carbon::now();
+        if ($job->status === ReportJob::STATUS_FINISHED || $job->status === ReportJob::STATUS_FAILED) {
+            $job->finished_at = Carbon::now();
+        }
         $job->saveOrFail();
 
         return new Dispatched($successfullyDispatched, $response, $errors);
+    }
+
+    /**
+     * @param array  $status
+     * @param string $switch
+     *
+     * @return bool
+     */
+    private function isStatusEmpty(array $status, $switch = 'end')
+    {
+        return empty($status) || empty($status[$switch]) || strtolower($status[$switch]) === 'none';
     }
 }

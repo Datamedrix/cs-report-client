@@ -42,6 +42,7 @@ class Report extends EloquentModel
     use HasAdditionalUUID;
 
     const STATUS_DRAFT = 'draft';
+    const STATUS_PREPARED = 'prepared';
     const STATUS_BUILDING = 'building';
     const STATUS_FINISHED = 'finished';
     const STATUS_FAILED = 'failed';

@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS `tblreports`
     `language` enum('R') default 'R' not null,
     `language_version` varchar(50) default '3.6.3' not null,
     `configuration` json not null,
-    `status` enum('draft', 'building', 'ready', 'failed') default 'draft' not null,
+    `status` enum('draft', 'prepared', 'building', 'ready', 'failed') default 'draft' not null,
     `active` boolean default 0 not null,
     `created_at` datetime default CURRENT_TIMESTAMP not null,
     `created_by` bigint(20) not null,
@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS `tblreports`
 CREATE UNIQUE INDEX `uindex__tblreports_uuid` ON `tblreports` (`uuid`);
 CREATE UNIQUE INDEX `uindex__tblreports_name` ON `tblreports` (`name`);
 CREATE INDEX `index__tblreports_language` ON tblreports (`language`);
+CREATE INDEX `index__tblreports_status` ON tblreports (`status`);
 CREATE INDEX `index__tblreports_active` ON tblreports (`active`);
 
 --
@@ -53,4 +54,4 @@ CREATE TABLE IF NOT EXISTS `tblreport_jobs`
 CREATE UNIQUE INDEX `uindex__tblreport_jobs_uuid` ON `tblreport_jobs` (`uuid`);
 CREATE INDEX `index__tblreport_jobs_report` ON tblreport_jobs (`report_id`);
 CREATE INDEX `index__tblreport_jobs_type` ON tblreport_jobs (`type`);
-CREATE INDEX `index__tblreport_jobs_state` ON tblreport_jobs (`state`);
+CREATE INDEX `index__tblreport_jobs_status` ON tblreport_jobs (`status`);

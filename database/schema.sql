@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS `tblreports`
     `configuration` json not null,
     `status` enum('draft', 'prepared', 'building', 'ready', 'failed') default 'draft' not null,
     `active` boolean default 0 not null,
+    `messages` text default null null,
     `created_at` datetime default CURRENT_TIMESTAMP not null,
     `created_by` bigint(20) not null,
     `updated_at` datetime default null null,

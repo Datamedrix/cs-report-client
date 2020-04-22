@@ -48,8 +48,11 @@ class StorageHelper
      */
     public function getDataPath($studyId = 'Clinspire', $fullQualifiedPath = true)
     {
-        return ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
-        . str_replace('{studyId}', $studyId, $this->configuration->get('fileShare.nameTemplates.data'));
+        return rtrim(
+            ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
+            . str_replace('{studyId}', $studyId, $this->configuration->get('fileShare.nameTemplates.data')),
+            '/'
+        );
     }
 
     /**
@@ -61,18 +64,20 @@ class StorageHelper
      */
     public function getScriptPath(Report $report, $studyId = 'Clinspire', $fullQualifiedPath = true)
     {
-        return
+        return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
             . str_replace(
-            [
-                '{studyId}',
-                '{reportName}',
-            ],
-            [
-                $studyId,
-                $report->uuid,
-            ],
-            $this->configuration->get('fileShare.nameTemplates.scripts')
+                [
+                    '{studyId}',
+                    '{reportName}',
+                ],
+                [
+                    $studyId,
+                    $report->uuid,
+                ],
+                $this->configuration->get('fileShare.nameTemplates.scripts')
+            ),
+            '/'
         );
     }
 
@@ -85,20 +90,50 @@ class StorageHelper
      */
     public function getResultsPath(ReportJob $job, $studyId = 'Clinspire', $fullQualifiedPath = true)
     {
-        return
+        return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
             . str_replace(
-            [
-                '{studyId}',
-                '{reportName}',
-                '{jobId}',
-            ],
-            [
-                $studyId,
-                $job->report->uuid,
-                $job->uuid,
-            ],
-            $this->configuration->get('fileShare.nameTemplates.results')
+                [
+                    '{studyId}',
+                    '{reportName}',
+                    '{jobId}',
+                ],
+                [
+                    $studyId,
+                    $job->report->uuid,
+                    $job->uuid,
+                ],
+                $this->configuration->get('fileShare.nameTemplates.results')
+            ),
+            '/'
+        );
+    }
+
+    /**
+     * @param Report $report
+     * @param string $studyId
+     * @param bool   $fullQualifiedPath
+     *
+     * @return string
+     */
+    public function getResultsBasePath(Report $report, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    {
+        return rtrim(
+            ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
+            . str_replace(
+                [
+                    '{studyId}',
+                    '{reportName}',
+                    '{jobId}',
+                ],
+                [
+                    $studyId,
+                    $report->uuid,
+                    '',
+                ],
+                $this->configuration->get('fileShare.nameTemplates.results')
+            ),
+            '/'
         );
     }
 }

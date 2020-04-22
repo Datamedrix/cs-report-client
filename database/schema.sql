@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS `tblreport_jobs`
     `report_id` bigint(20) unsigned null,
     `type` enum('unknown', 'build', 'packages', 'start', 'status', 'stop', 'delete-job', 'delete-image') default 'unknown' not null,
     `status` enum('unknown', 'created', 'running', 'finished', 'failed') default 'unknown' not null,
+    `async` tinyint(1) default 0 not null,
     `request` json default null null,
     `response` json default null null,
     `messages` text default null null,

@@ -93,6 +93,7 @@ class Dispatcher
         $request = RequestFactory::createRequestByJob($job, $studyId);
 
         $job->status = ReportJob::STATUS_RUNNING;
+        $job->async = $this->async;
         $job->updated_by = -2;
         $job->request = $request->toArray();
         $job->started_at = Carbon::now();
@@ -126,8 +127,12 @@ class Dispatcher
                             $finished = true;
                         } else {
                             if (!$this->isStatusEmpty($response->getStatus(), 'queue') && $this->isStatusEmpty($response->getStatus(), 'end')) {
-                                $job->status = ReportJob::STATUS_RUNNING;
-                                $finished = $this->async;
+                                if ($this->async === true) {
+                                    $job->status = ReportJob::STATUS_FINISHED;
+                                    $finished = true;
+                                } else {
+                                    $job->status = ReportJob::STATUS_RUNNING;
+                                }
                             }
 
                             if (!$this->isStatusEmpty($response->getStatus(), 'end')) {

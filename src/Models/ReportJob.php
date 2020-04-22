@@ -17,6 +17,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property Report|null $report
  * @property string      $type
  * @property string      $status
+ * @property bool        $async
  * @property array|null  $request
  * @property array|null  $response
  * @property string|null $messages
@@ -65,6 +66,7 @@ class ReportJob extends EloquentModel
         'report_id' => 'integer',
         'type' => 'string',
         'status' => 'string',
+        'async' => 'boolean',
         'request' => 'json',
         'response' => 'json',
         'messages' => 'string',

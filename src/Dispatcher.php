@@ -104,16 +104,25 @@ class Dispatcher
 
         $response = null;
         $successfullyDispatched = false;
+        $connectionClosed = false;
         $errors = [];
+
         try {
             $this->wsClient()->send($request->toJson());
-
             $finished = false;
+
             do {
                 $responseString = $this->wsClient()->receive();
                 switch ($this->wsClient()->getLastOpcode()) {
                     case 'ping':
                         $this->wsClient()->send($responseString, 'pong');
+                        break;
+                    case 'close':
+                        $successfullyDispatched = false;
+                        $finished = true;
+                        $connectionClosed = true;
+                        $job->status = ReportJob::STATUS_FAILED;
+                        $errors[] = $job->messages = 'Connection closed unexpectedly!';
                         break;
                     case 'text':
                         $response = ResponseFactory::createFromJsonString($responseString);
@@ -149,7 +158,13 @@ class Dispatcher
             $job->messages = $exception->getMessage();
             $errors[] = $exception->getMessage();
         }
-        $this->wsClient()->close();
+        if (!$connectionClosed) {
+            try {
+                $this->wsClient()->close();
+            } catch (\Exception $exception) {
+                // ignore right now
+            }
+        }
 
         if ($job->status === ReportJob::STATUS_FINISHED || $job->status === ReportJob::STATUS_FAILED) {
             $job->finished_at = Carbon::now();

@@ -3,6 +3,7 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
+use Illuminate\Support\Arr;
 use DMX\Clinspire\Report\Client\Websocket\Request;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
@@ -86,10 +87,55 @@ class ReportJob extends EloquentModel
     public $timestamps = true;
 
     /**
+     * @var array
+     */
+    protected $metaData = [];
+
+    /**
      * @return BelongsTo
      */
     public function report()
     {
         return $this->belongsTo(Report::class);
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getReportUuid()
+    {
+        if (!empty($this->report_id) && $this->report !== null) {
+            return $this->report->uuid;
+        }
+
+        return null;
+    }
+
+    /**
+     * @param array $metaData
+     *
+     * @return $this
+     */
+    public function setMetaData(array $metaData)
+    {
+        $this->metaData = $metaData;
+
+        return $this;
+    }
+
+    /**
+     * @return array
+     */
+    public function getMetaData()
+    {
+        $reportMetaData = [];
+        if (!empty($this->report_id) && $this->report !== null) {
+            $reportMetaData = $this->report->getJobMetaData();
+        }
+
+        return array_merge(
+            $reportMetaData,
+            Arr::wrap($this->metaData)
+        );
     }
 }

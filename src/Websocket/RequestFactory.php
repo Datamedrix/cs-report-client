@@ -64,8 +64,8 @@ class RequestFactory
             $job->uuid,
             $job->type,
             $studyId,
-            $job->report !== null ? $job->report->uuid : null,
-            $job->report !== null ? $job->report->getJobMetaData() : null
+            $job->getReportUuid(),
+            $job->getMetaData()
         );
     }
 }

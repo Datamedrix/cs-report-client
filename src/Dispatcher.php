@@ -105,6 +105,7 @@ class Dispatcher
         $response = null;
         $successfullyDispatched = false;
         $connectionClosed = false;
+        $exitCode = 0;
         $errors = [];
 
         try {
@@ -124,6 +125,7 @@ class Dispatcher
                         $connectionClosed = true;
                         $job->status = ReportJob::STATUS_FAILED;
                         $errors[] = $job->messages = 'Connection closed unexpectedly!';
+                        $exitCode = -1;
                         break;
                     case 'text':
                         $response = ResponseFactory::createFromJsonString($responseString);
@@ -133,6 +135,7 @@ class Dispatcher
                         if ($response->hasErrors()) {
                             $job->status = ReportJob::STATUS_FAILED;
                             $job->messages = implode(' | ', $response->getErrors());
+                            $exitCode = $response->getExitCode();
                             $errors = $response->getErrors();
                             $finished = true;
                         } else {
@@ -161,6 +164,7 @@ class Dispatcher
             $successfullyDispatched = false;
             $job->status = ReportJob::STATUS_FAILED;
             $job->messages = $exception->getMessage();
+            $exitCode = -2;
             $errors[] = $exception->getMessage();
         }
         if (!$connectionClosed) {
@@ -176,7 +180,7 @@ class Dispatcher
         }
         $job->saveOrFail();
 
-        return new Dispatched($successfullyDispatched, $response, $errors);
+        return new Dispatched($successfullyDispatched, $response, $exitCode, $errors);
     }
 
     /**

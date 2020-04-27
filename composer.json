@@ -16,6 +16,7 @@
         "illuminate/contracts": "^5.4",
         "illuminate/config": "^5.4",
         "illuminate/database": "^5.4",
+        "illuminate/support": "^5.4",
         "ramsey/uuid": "^3.9"
     },
     "require-dev": {

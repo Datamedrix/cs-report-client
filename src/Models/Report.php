@@ -5,26 +5,28 @@ namespace DMX\Clinspire\Report\Client\Models;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Collection;
+use DMX\Clinspire\Report\Client\Websocket\Request;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
 use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
 
 /**
  * Class Report.
  *
- * @property int                    $id
- * @property string                 $uuid
- * @property string                 $name
- * @property string                 $language
- * @property string                 $language_version
- * @property array                  $configuration
- * @property string                 $status
- * @property bool                   $active
- * @property string|null            $messages
- * @property Carbon                 $created_at
- * @property int                    $created_by
- * @property Carbon|null            $updated_at
- * @property int|null               $updated_by
- * @property Collection|ReportJob[] $jobs
+ * @property int         $id
+ * @property string      $uuid
+ * @property string      $name
+ * @property string      $language
+ * @property string      $language_version
+ * @property array       $configuration
+ * @property string      $status
+ * @property bool        $active
+ * @property string|null $messages
+ * @property Carbon      $created_at
+ * @property int         $created_by
+ * @property Carbon|null $updated_at
+ * @property int|null    $updated_by
+ * @property-read Collection|ReportJob[] $jobs
+ * @property-read ReportJob|null         $lastBuildJob
  *
  * Methods
  *
@@ -107,5 +109,19 @@ class Report extends EloquentModel
                 'language_version' => $this->language_version,
             ]
         );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Builder|EloquentModel|ReportJob|null
+     */
+    protected function getLastBuildJobAttribute()
+    {
+        return ReportJob::query()
+            ->where('report_id', '=', $this->id)
+            ->where('type', '=', Request::JOB_TYPE_BUILD)
+            ->where('status', '=', ReportJob::STATUS_FINISHED)
+            ->orderBy('created_at', 'desc')
+            ->first()
+        ;
     }
 }

@@ -15,7 +15,6 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property int         $id
  * @property string      $uuid
  * @property int|null    $report_id
- * @property Report|null $report
  * @property string      $type
  * @property string      $status
  * @property bool        $async
@@ -28,6 +27,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property int|null    $updated_by
  * @property Carbon|null $started_at
  * @property Carbon|null $finished_at
+ * @property-read Report|null $report
  *
  * Methods
  *

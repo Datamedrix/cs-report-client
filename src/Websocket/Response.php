@@ -100,6 +100,10 @@ class Response extends AMessage
             $errors[] = $error[1];
         }
 
+        if ($this->getExitCode() !== 0) {
+            $errors[] = 'exit code: ' . $this->getExitCode();
+        }
+
         return $errors;
     }
 }

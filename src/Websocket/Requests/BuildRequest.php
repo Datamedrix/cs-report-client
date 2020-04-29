@@ -25,8 +25,8 @@ class BuildRequest extends Request
                 'packages' => [
                     'cran' => [],
                     'bioconductor' => [],
-                    'r_source' => [],
-                    'r_github' => [],
+                    'source' => [],
+                    'github' => [],
                 ],
             ],
             $metaData

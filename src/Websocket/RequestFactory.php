@@ -46,6 +46,9 @@ class RequestFactory
             case Request::JOB_TYPE_DELETE_IMAGE:
                 return new DeleteImageRequest($jobId, $studyId, $reportName, $metaData);
                 break;
+            case Request::JOB_TYPE_CSV2RDS:
+                return new Request($jobId, Request::JOB_TYPE_CSV2RDS, $studyId, $reportName, $metaData);
+                break;
             default:
                 throw new \BadMethodCallException('The designated job type "' . $jobType . '" is not recognised.');
                 break;

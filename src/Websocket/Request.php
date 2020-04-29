@@ -13,6 +13,7 @@ class Request extends AMessage
     const JOB_TYPE_STOP = 'stop';
     const JOB_TYPE_DELETE_JOB = 'delete-job';
     const JOB_TYPE_DELETE_IMAGE = 'delete-image';
+    const JOB_TYPE_CSV2RDS = 'csv2rds';
 
     const availableJobTypes = [
         self::JOB_TYPE_BUILD,
@@ -22,6 +23,7 @@ class Request extends AMessage
         self::JOB_TYPE_STOP,
         self::JOB_TYPE_DELETE_JOB,
         self::JOB_TYPE_DELETE_IMAGE,
+        self::JOB_TYPE_CSV2RDS,
     ];
 
     /**

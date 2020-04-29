@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS `tblreports`
     `status` enum('draft', 'prepared', 'building', 'ready', 'failed') default 'draft' not null,
     `active` boolean default 0 not null,
     `messages` text default null null,
+    `last_build_job_id` bigint(20) unsigned default null null,
     `created_at` datetime default CURRENT_TIMESTAMP not null,
     `created_by` bigint(20) not null,
     `updated_at` datetime default null null,
@@ -25,6 +26,7 @@ CREATE UNIQUE INDEX `uindex__tblreports_name` ON `tblreports` (`name`);
 CREATE INDEX `index__tblreports_language` ON tblreports (`language`);
 CREATE INDEX `index__tblreports_status` ON tblreports (`status`);
 CREATE INDEX `index__tblreports_active` ON tblreports (`active`);
+CREATE INDEX `index__tblreports_last_build_job` ON tblreports (`last_build_job_id`);
 
 --
 -- tblreport_jobs
@@ -57,3 +59,10 @@ CREATE UNIQUE INDEX `uindex__tblreport_jobs_uuid` ON `tblreport_jobs` (`uuid`);
 CREATE INDEX `index__tblreport_jobs_report` ON tblreport_jobs (`report_id`);
 CREATE INDEX `index__tblreport_jobs_type` ON tblreport_jobs (`type`);
 CREATE INDEX `index__tblreport_jobs_status` ON tblreport_jobs (`status`);
+
+ALTER TABLE `tblreports`
+    ADD CONSTRAINT `tblreports_tblreport_jobs__fk`
+        FOREIGN KEY (`last_build_job_id`) REFERENCES `tblreport_jobs` (`id`)
+            ON UPDATE cascade
+            ON DELETE set null
+;

@@ -5,7 +5,6 @@ namespace DMX\Clinspire\Report\Client\Models;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Collection;
-use DMX\Clinspire\Report\Client\Websocket\Request;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
 use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
 
@@ -21,6 +20,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property string      $status
  * @property bool        $active
  * @property string|null $messages
+ * @property int|null    $lastBuildJobId
  * @property Carbon      $created_at
  * @property int         $created_by
  * @property Carbon|null $updated_at
@@ -55,11 +55,13 @@ class Report extends EloquentModel
     const OUTPUT_CSV = 'csv';
     const OUTPUT_PDF = 'pdf';
     const OUTPUT_HTML = 'html';
+    const OUTPUT_ZIP = 'zip';
 
     const availableOutputTypes = [
         self::OUTPUT_CSV,
         self::OUTPUT_PDF,
         self::OUTPUT_HTML,
+        self::OUTPUT_ZIP,
     ];
 
     /**
@@ -80,6 +82,7 @@ class Report extends EloquentModel
         'status' => 'string',
         'active' => 'bool',
         'messages' => 'string',
+        'last_build_job_id' => 'int',
         'created_by' => 'int',
         'updated_by' => 'int',
     ];
@@ -116,12 +119,18 @@ class Report extends EloquentModel
      */
     protected function getLastBuildJobAttribute()
     {
-        return ReportJob::query()
+        if (empty($this->lastBuildJobId)) {
+            return null;
+        }
+
+        /*return ReportJob::query()
             ->where('report_id', '=', $this->id)
             ->where('type', '=', Request::JOB_TYPE_BUILD)
             ->where('status', '=', ReportJob::STATUS_FINISHED)
             ->orderBy('created_at', 'desc')
             ->first()
-        ;
+        ;*/
+
+        return ReportJob::find($this->lastBuildJobId);
     }
 }

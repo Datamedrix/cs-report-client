@@ -111,7 +111,6 @@ class Dispatcher
         try {
             $this->wsClient()->send($request->toJson());
             $finished = false;
-            $asyncCount = 0;
 
             do {
                 $responseString = $this->wsClient()->receive();
@@ -139,16 +138,11 @@ class Dispatcher
                             $errors = $response->getErrors();
                             $finished = true;
                         } else {
-                            if (!$this->isStatusEmpty($response->getStatus(), 'queue') && $this->isStatusEmpty($response->getStatus(), 'end')) {
+                            if (!$this->isStatusEmpty($response->getStatus(), 'queue') && !$this->isStatusEmpty($response->getStatus(), 'start')) {
+                                $job->status = ReportJob::STATUS_RUNNING;
+
                                 if ($this->async === true) {
-                                    // read and check twice, because the first response is always a "queue" response.
-                                    if ($asyncCount >= 2) {
-                                        $job->status = ReportJob::STATUS_FINISHED;
-                                        $finished = true;
-                                    }
-                                    ++$asyncCount;
-                                } else {
-                                    $job->status = ReportJob::STATUS_RUNNING;
+                                    $finished = true;
                                 }
                             }
 

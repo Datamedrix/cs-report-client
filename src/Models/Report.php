@@ -20,7 +20,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property string      $status
  * @property bool        $active
  * @property string|null $messages
- * @property int|null    $lastBuildJobId
+ * @property int|null    $last_build_job_id
  * @property Carbon      $created_at
  * @property int         $created_by
  * @property Carbon|null $updated_at
@@ -119,7 +119,7 @@ class Report extends EloquentModel
      */
     protected function getLastBuildJobAttribute()
     {
-        if (empty($this->lastBuildJobId)) {
+        if (empty($this->last_build_job_id)) {
             return null;
         }
 
@@ -131,6 +131,6 @@ class Report extends EloquentModel
             ->first()
         ;*/
 
-        return ReportJob::find($this->lastBuildJobId);
+        return ReportJob::find($this->last_build_job_id);
     }
 }

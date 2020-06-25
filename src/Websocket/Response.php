@@ -87,7 +87,7 @@ class Response extends AMessage
      */
     public function hasErrors()
     {
-        return $this->getExitCode() !== 0 || !empty($this->getLogs()['errors']);
+        return $this->getExitCode() > 0 || !empty($this->getLogs()['errors']);
     }
 
     /**
@@ -100,7 +100,7 @@ class Response extends AMessage
             $errors[] = $error[1];
         }
 
-        if ($this->getExitCode() !== 0) {
+        if ($this->getExitCode() > 0) {
             $errors[] = 'exit code: ' . $this->getExitCode();
         }
 

@@ -232,7 +232,7 @@ abstract class AMessage implements Jsonable, Arrayable
             'job_id' => $this->getJobId(),
             'job_type' => $this->getJobType(),
             'study_id' => $this->getStudyId(),
-            'institute_id' => $this->getInstututeId(),
+            'institute_id' => $this->getInstituteId(),
             'report_name' => $this->getReportName(),
             'meta' => $this->getMetaData(),
             'status' => $this->getStatus(),

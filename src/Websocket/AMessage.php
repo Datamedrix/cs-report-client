@@ -132,6 +132,11 @@ abstract class AMessage implements Jsonable, Arrayable
         return $this->studyId;
     }
 
+    /**
+     * @param int $instituteId
+     *
+     * @return $this
+     */
     public function setInstituteId($instituteId)
     {
         $this->instituteId = empty($instituteId) ? null : (int) $instituteId;
@@ -144,7 +149,7 @@ abstract class AMessage implements Jsonable, Arrayable
      */
     public function getInstituteId()
     {
-        return $this->instituteId;
+        return (string)$this->instituteId;
     }
 
     /**

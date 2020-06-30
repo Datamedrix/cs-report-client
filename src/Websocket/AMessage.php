@@ -24,6 +24,11 @@ abstract class AMessage implements Jsonable, Arrayable
     protected $studyId;
 
     /**
+     * @var string
+     */
+    protected $instituteId = null;
+
+    /**
      * @var string|null
      */
     protected $reportName = null;
@@ -53,8 +58,9 @@ abstract class AMessage implements Jsonable, Arrayable
      * @param string      $studyId
      * @param string|null $reportName
      * @param array       $metaData
+     * @param int|null    $instituteId
      */
-    public function __construct($jobId, $jobType, $studyId, $reportName = null, array $metaData = [])
+    public function __construct($jobId, $jobType, $studyId, $reportName = null, array $metaData = [], $instituteId = null)
     {
         $this
             ->setJobId($jobId)
@@ -62,6 +68,7 @@ abstract class AMessage implements Jsonable, Arrayable
             ->setStudyId($studyId)
             ->setReportName($reportName)
             ->setMetaData($metaData)
+            ->setInstituteId($instituteId)
         ;
     }
 
@@ -123,6 +130,21 @@ abstract class AMessage implements Jsonable, Arrayable
     public function getStudyId()
     {
         return $this->studyId;
+    }
+
+    public function setInstituteId($instituteId)
+    {
+        $this->instituteId = empty($instituteId) ? null : (int) $instituteId;
+
+        return $this;
+    }
+
+    /**
+     * string|null.
+     */
+    public function getInstituteId()
+    {
+        return $this->instituteId;
     }
 
     /**
@@ -210,6 +232,7 @@ abstract class AMessage implements Jsonable, Arrayable
             'job_id' => $this->getJobId(),
             'job_type' => $this->getJobType(),
             'study_id' => $this->getStudyId(),
+            'institute_id' => $this->getInstututeId(),
             'report_name' => $this->getReportName(),
             'meta' => $this->getMetaData(),
             'status' => $this->getStatus(),

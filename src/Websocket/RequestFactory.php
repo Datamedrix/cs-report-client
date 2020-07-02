@@ -69,6 +69,6 @@ class RequestFactory
             $studyId,
             $job->getReportUuid(),
             $job->getMetaData()
-        );
+        )->setInstituteId($job->institute_id);
     }
 }

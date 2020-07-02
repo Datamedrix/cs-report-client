@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS `tblreport_jobs`
 
 CREATE UNIQUE INDEX `uindex__tblreport_jobs_uuid` ON `tblreport_jobs` (`uuid`);
 CREATE INDEX `index__tblreport_jobs_report` ON tblreport_jobs (`report_id`);
+CREATE INDEX `index__tblreport_jobs_institute` ON tblreport_jobs (`institute_id`);
 CREATE INDEX `index__tblreport_jobs_type` ON tblreport_jobs (`type`);
 CREATE INDEX `index__tblreport_jobs_status` ON tblreport_jobs (`status`);
 

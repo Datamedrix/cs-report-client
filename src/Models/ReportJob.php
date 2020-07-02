@@ -66,7 +66,7 @@ class ReportJob extends EloquentModel
         'id' => 'integer',
         'uuid' => 'string',
         'report_id' => 'integer',
-        'institute_id' => 'institute',
+        'institute_id' => 'integer',
         'type' => 'string',
         'status' => 'string',
         'async' => 'boolean',

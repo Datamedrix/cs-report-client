@@ -24,7 +24,7 @@ abstract class AMessage implements Jsonable, Arrayable
     protected $studyId;
 
     /**
-     * @var string
+     * @var int|null
      */
     protected $instituteId = null;
 
@@ -145,11 +145,11 @@ abstract class AMessage implements Jsonable, Arrayable
     }
 
     /**
-     * string|null.
+     * int|null.
      */
     public function getInstituteId()
     {
-        return (string)$this->instituteId;
+        return $this->instituteId;
     }
 
     /**

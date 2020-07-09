@@ -88,18 +88,44 @@ class StorageHelper
      *
      * @return string
      */
-    public function getLogFilePath(ReportJob $job, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getJobLogFilePath(ReportJob $job, $studyId = 'Clinspire', $fullQualifiedPath = true)
     {
         return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
             . str_replace(
                 [
                     '{studyId}',
-                    '{jobId}',
+                    '{fileName}',
                 ],
                 [
                     $studyId,
                     $job->uuid,
+                ],
+                $this->configuration->get('fileShare.nameTemplates.logs')
+            ),
+            '/'
+        );
+    }
+
+    /**
+     * @param ReportJob $job
+     * @param string $studyId
+     * @param bool   $fullQualifiedPath
+     *
+     * @return string
+     */
+    public function getBuildLogFilePath(Report $report, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    {
+        return rtrim(
+            ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
+            . str_replace(
+                [
+                    '{studyId}',
+                    '{fileName}',
+                ],
+                [
+                    $studyId,
+                    $report->name,
                 ],
                 $this->configuration->get('fileShare.nameTemplates.logs')
             ),

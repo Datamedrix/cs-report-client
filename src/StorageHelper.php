@@ -83,8 +83,8 @@ class StorageHelper
 
     /**
      * @param ReportJob $job
-     * @param string $studyId
-     * @param bool   $fullQualifiedPath
+     * @param string    $studyId
+     * @param bool      $fullQualifiedPath
      *
      * @return string
      */
@@ -108,7 +108,7 @@ class StorageHelper
     }
 
     /**
-     * @param ReportJob $job
+     * @param Report $report
      * @param string $studyId
      * @param bool   $fullQualifiedPath
      *

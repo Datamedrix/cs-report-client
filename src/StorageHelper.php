@@ -82,17 +82,6 @@ class StorageHelper
     }
 
     /**
-     * @param string $studyId
-     * @param bool   $fullQualifiedPath
-     *
-     * @return string
-     */
-    public function getJobLogFilePath($studyId = 'Clinspire', $fullQualifiedPath = true)
-    {
-        return $this->getBuildLogFilePath($studyId, $fullQualifiedPath);
-    }
-
-    /**
      * @param ReportJob $job
      * @param string    $studyId
      * @param bool      $fullQualifiedPath
@@ -101,7 +90,7 @@ class StorageHelper
      */
     public function getJobLogFile(ReportJob $job, $studyId = 'Clinspire', $fullQualifiedPath = true)
     {
-        return $this->getJobLogFilePath($studyId, $fullQualifiedPath) . '/' . $job->uuid . '.log';
+        return $this->getLogFilesPath($studyId, $fullQualifiedPath) . '/' . $job->uuid . '.log';
     }
 
     /**
@@ -110,7 +99,7 @@ class StorageHelper
      *
      * @return string
      */
-    public function getBuildLogFilePath($studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getLogFilesPath($studyId = 'Clinspire', $fullQualifiedPath = true)
     {
         return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
@@ -136,7 +125,7 @@ class StorageHelper
      */
     public function getBuildLogFile(Report $report, $studyId = 'Clinspire', $fullQualifiedPath = true)
     {
-        return $this->getBuildLogFilePath($studyId, $fullQualifiedPath) . '/' . $report->name . '.log';
+        return $this->getLogFilesPath($studyId, $fullQualifiedPath) . '/' . $report->name . '.log';
     }
 
     /**

@@ -82,24 +82,44 @@ class StorageHelper
     }
 
     /**
+     * @param string $studyId
+     * @param bool   $fullQualifiedPath
+     *
+     * @return string
+     */
+    public function getJobLogFilePath($studyId = 'Clinspire', $fullQualifiedPath = true)
+    {
+        return $this->getBuildLogFilePath($studyId, $fullQualifiedPath);
+    }
+
+    /**
      * @param ReportJob $job
      * @param string    $studyId
      * @param bool      $fullQualifiedPath
      *
      * @return string
      */
-    public function getJobLogFilePath(ReportJob $job, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getJobLogFile(ReportJob $job, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    {
+        return $this->getJobLogFilePath($studyId, $fullQualifiedPath) . '/' . $job->uuid . '.log';
+    }
+
+    /**
+     * @param string $studyId
+     * @param bool   $fullQualifiedPath
+     *
+     * @return string
+     */
+    public function getBuildLogFilePath($studyId = 'Clinspire', $fullQualifiedPath = true)
     {
         return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
             . str_replace(
                 [
                     '{studyId}',
-                    '{fileName}',
                 ],
                 [
                     $studyId,
-                    $job->uuid,
                 ],
                 $this->configuration->get('fileShare.nameTemplates.logs')
             ),
@@ -114,23 +134,9 @@ class StorageHelper
      *
      * @return string
      */
-    public function getBuildLogFilePath(Report $report, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getBuildLogFile(Report $report, $studyId = 'Clinspire', $fullQualifiedPath = true)
     {
-        return rtrim(
-            ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
-            . str_replace(
-                [
-                    '{studyId}',
-                    '{fileName}',
-                ],
-                [
-                    $studyId,
-                    $report->name,
-                ],
-                $this->configuration->get('fileShare.nameTemplates.logs')
-            ),
-            '/'
-        );
+        return $this->getBuildLogFilePath($studyId, $fullQualifiedPath) . '/' . $report->name . '.log';
     }
 
     /**

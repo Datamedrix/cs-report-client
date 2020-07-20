@@ -31,6 +31,8 @@ class Configuration extends IlluminateConfigRepository
                         'scripts' => '{studyId}/report_scripts/{reportName}',
                         // base path where the output file(s) are located
                         'results' => '{studyId}/report_results/{reportName}/{jobId}',
+                        // base path where the job log file(s) are located
+                        'logs' => '{studyId}/logs/{fileName}.log',
                     ],
                 ],
             ],

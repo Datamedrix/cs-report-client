@@ -117,18 +117,6 @@ class StorageHelper
     }
 
     /**
-     * @param Report $report
-     * @param string $studyId
-     * @param bool   $fullQualifiedPath
-     *
-     * @return string
-     */
-    public function getBuildLogFile(Report $report, $studyId = 'Clinspire', $fullQualifiedPath = true)
-    {
-        return $this->getLogFilesPath($studyId, $fullQualifiedPath) . '/' . $report->name . '.log';
-    }
-
-    /**
      * @param ReportJob $job
      * @param string    $studyId
      * @param bool      $fullQualifiedPath

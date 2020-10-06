@@ -20,7 +20,7 @@ class StorageHelper
     /**
      * @var Configuration
      */
-    private $configuration;
+    private Configuration $configuration;
 
     /**
      * StorageHelper constructor.
@@ -35,7 +35,7 @@ class StorageHelper
     /**
      * @return string
      */
-    public function getStorageRootPath()
+    public function getStorageRootPath(): string
     {
         return (string) $this->configuration->get('fileShare.rootPath', sys_get_temp_dir());
     }
@@ -46,7 +46,7 @@ class StorageHelper
      *
      * @return string
      */
-    public function getDataPath($studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getDataPath(string $studyId = 'Clinspire', bool $fullQualifiedPath = true): string
     {
         return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
@@ -62,7 +62,7 @@ class StorageHelper
      *
      * @return string
      */
-    public function getScriptPath(Report $report, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getScriptPath(Report $report, string $studyId = 'Clinspire', bool $fullQualifiedPath = true): string
     {
         return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
@@ -88,7 +88,7 @@ class StorageHelper
      *
      * @return string
      */
-    public function getJobLogFile(ReportJob $job, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getJobLogFile(ReportJob $job, string $studyId = 'Clinspire', bool $fullQualifiedPath = true): string
     {
         return $this->getLogFilesPath($studyId, $fullQualifiedPath) . '/' . $job->uuid . '.log';
     }
@@ -99,7 +99,7 @@ class StorageHelper
      *
      * @return string
      */
-    public function getLogFilesPath($studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getLogFilesPath(string $studyId = 'Clinspire', bool $fullQualifiedPath = true): string
     {
         return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
@@ -123,7 +123,7 @@ class StorageHelper
      *
      * @return string
      */
-    public function getResultsPath(ReportJob $job, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getResultsPath(ReportJob $job, string $studyId = 'Clinspire', bool $fullQualifiedPath = true): string
     {
         return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')
@@ -151,7 +151,7 @@ class StorageHelper
      *
      * @return string
      */
-    public function getResultsBasePath(Report $report, $studyId = 'Clinspire', $fullQualifiedPath = true)
+    public function getResultsBasePath(Report $report, string $studyId = 'Clinspire', bool $fullQualifiedPath = true): string
     {
         return rtrim(
             ($fullQualifiedPath === true ? ($this->getStorageRootPath() . '/') : '')

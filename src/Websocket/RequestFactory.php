@@ -22,7 +22,7 @@ class RequestFactory
      *
      * @return Request|BuildRequest|PackagesRequest|StartRequest|StatusRequest
      */
-    public static function createRequest($jobId, $jobType, $studyId = 'Clinspire', $reportName = null, array $metaData = [])
+    public static function createRequest(string $jobId, string $jobType, string $studyId = 'Clinspire', ?string $reportName = null, array $metaData = [])
     {
         switch (trim($jobType)) {
             case Request::JOB_TYPE_BUILD:

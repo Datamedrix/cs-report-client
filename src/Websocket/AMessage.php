@@ -11,37 +11,37 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * @var string
      */
-    protected $jobId;
+    protected string $jobId;
 
     /**
      * @var string
      */
-    protected $jobType;
+    protected string $jobType;
 
     /**
      * @var string
      */
-    protected $studyId;
+    protected string $studyId;
 
     /**
      * @var int|null
      */
-    protected $instituteId = null;
+    protected ?int $instituteId = null;
 
     /**
      * @var string|null
      */
-    protected $reportName = null;
+    protected ?string $reportName = null;
 
     /**
      * @var array
      */
-    protected $metaData = [];
+    protected array $metaData = [];
 
     /**
      * @var array
      */
-    protected $status = [
+    protected array $status = [
         'request' => null,
         'queue' => null,
         'start' => null,
@@ -60,7 +60,7 @@ abstract class AMessage implements Jsonable, Arrayable
      * @param array       $metaData
      * @param int|null    $instituteId
      */
-    public function __construct($jobId, $jobType, $studyId, $reportName = null, array $metaData = [], $instituteId = null)
+    public function __construct(string $jobId, string $jobType, string $studyId, ?string $reportName = null, array $metaData = [], $instituteId = null)
     {
         $this
             ->setJobId($jobId)
@@ -77,9 +77,9 @@ abstract class AMessage implements Jsonable, Arrayable
      *
      * @return $this
      */
-    public function setJobId($jobId)
+    public function setJobId(string $jobId): self
     {
-        $this->jobId = trim((string) $jobId);
+        $this->jobId = trim($jobId);
 
         return $this;
     }
@@ -87,7 +87,7 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * string.
      */
-    public function getJobId()
+    public function getJobId(): string
     {
         return $this->jobId;
     }
@@ -97,9 +97,9 @@ abstract class AMessage implements Jsonable, Arrayable
      *
      * @return $this
      */
-    public function setJobType($jobType)
+    public function setJobType(string $jobType): self
     {
-        $this->jobType = trim((string) $jobType);
+        $this->jobType = trim($jobType);
 
         return $this;
     }
@@ -107,7 +107,7 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * string.
      */
-    public function getJobType()
+    public function getJobType(): string
     {
         return $this->jobType;
     }
@@ -117,7 +117,7 @@ abstract class AMessage implements Jsonable, Arrayable
      *
      * @return $this
      */
-    public function setStudyId($studyId)
+    public function setStudyId(string $studyId): self
     {
         $this->studyId = trim((string) $studyId);
 
@@ -127,7 +127,7 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * string.
      */
-    public function getStudyId()
+    public function getStudyId(): string
     {
         return $this->studyId;
     }
@@ -137,9 +137,9 @@ abstract class AMessage implements Jsonable, Arrayable
      *
      * @return $this
      */
-    public function setInstituteId($instituteId)
+    public function setInstituteId(int $instituteId): self
     {
-        $this->instituteId = empty($instituteId) ? null : (int) $instituteId;
+        $this->instituteId = empty($instituteId) ? null : $instituteId;
 
         return $this;
     }
@@ -147,7 +147,7 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * int|null.
      */
-    public function getInstituteId()
+    public function getInstituteId(): ?int
     {
         return $this->instituteId;
     }
@@ -157,9 +157,9 @@ abstract class AMessage implements Jsonable, Arrayable
      *
      * @return $this
      */
-    public function setReportName($reportName)
+    public function setReportName(string $reportName): self
     {
-        $this->reportName = !empty($reportName) ? trim((string) $reportName) : null;
+        $this->reportName = !empty($reportName) ? trim($reportName) : null;
 
         return $this;
     }
@@ -167,7 +167,7 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * string|null.
      */
-    public function getReportName()
+    public function getReportName(): ?string
     {
         return $this->reportName;
     }
@@ -177,7 +177,7 @@ abstract class AMessage implements Jsonable, Arrayable
      *
      * @return $this
      */
-    public function setMetaData(array $meta = [])
+    public function setMetaData(array $meta = []): self
     {
         $this->metaData = array_merge(
             [
@@ -193,7 +193,7 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * @return array
      */
-    public function getMetaData()
+    public function getMetaData(): array
     {
         return $this->metaData;
     }
@@ -203,7 +203,7 @@ abstract class AMessage implements Jsonable, Arrayable
      *
      * @return $this
      */
-    public function setStatus(array $status = [])
+    public function setStatus(array $status = []): self
     {
         $this->status = array_merge(
             [
@@ -223,7 +223,7 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * @return array
      */
-    public function getStatus()
+    public function getStatus(): array
     {
         return $this->status;
     }
@@ -231,7 +231,7 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * {@inheritdoc}
      */
-    public function toArray()
+    public function toArray(): array
     {
         return [
             'job_id' => $this->getJobId(),
@@ -247,7 +247,7 @@ abstract class AMessage implements Jsonable, Arrayable
     /**
      * {@inheritdoc}
      */
-    public function toJson($options = 0)
+    public function toJson($options = 0): string
     {
         return json_encode($this->toArray(), $options);
     }

@@ -96,7 +96,7 @@ class ReportJob extends EloquentModel
     /**
      * @return BelongsTo
      */
-    public function report()
+    public function report(): BelongsTo
     {
         return $this->belongsTo(Report::class);
     }
@@ -104,7 +104,7 @@ class ReportJob extends EloquentModel
     /**
      * @return string|null
      */
-    public function getReportUuid()
+    public function getReportUuid(): ?string
     {
         if (!empty($this->report_id) && $this->report !== null) {
             return $this->report->uuid;
@@ -118,7 +118,7 @@ class ReportJob extends EloquentModel
      *
      * @return $this
      */
-    public function setMetaData(array $metaData)
+    public function setMetaData(array $metaData): self
     {
         $this->metaData = $metaData;
 
@@ -128,7 +128,7 @@ class ReportJob extends EloquentModel
     /**
      * @return array
      */
-    public function getMetaData()
+    public function getMetaData(): array
     {
         $reportMetaData = [];
         if (!empty($this->report_id) && $this->report !== null) {

@@ -9,12 +9,12 @@ class Response extends AMessage
     /**
      * @var int
      */
-    protected $exitCode = 0;
+    protected int $exitCode = 0;
 
     /**
      * @var array
      */
-    protected $logs = [
+    protected array $logs = [
         'info' => [],
         'warnings' => [],
         'error' => [],
@@ -25,9 +25,9 @@ class Response extends AMessage
      *
      * @return $this
      */
-    public function setExitCode($code)
+    public function setExitCode(int $code): self
     {
-        $this->exitCode = (int) $code;
+        $this->exitCode = $code;
 
         return $this;
     }
@@ -35,7 +35,7 @@ class Response extends AMessage
     /**
      * @return int
      */
-    public function getExitCode()
+    public function getExitCode(): int
     {
         return $this->exitCode;
     }
@@ -45,7 +45,7 @@ class Response extends AMessage
      *
      * @return $this
      */
-    public function setLogs(array $logs = [])
+    public function setLogs(array $logs = []): self
     {
         $this->logs = array_merge(
             [
@@ -62,7 +62,7 @@ class Response extends AMessage
     /**
      * @return array
      */
-    public function getLogs()
+    public function getLogs(): array
     {
         return $this->logs;
     }
@@ -70,7 +70,7 @@ class Response extends AMessage
     /**
      * {@inheritdoc}
      */
-    public function toArray()
+    public function toArray(): array
     {
         return array_merge(
             parent::toArray(),
@@ -85,7 +85,7 @@ class Response extends AMessage
     /**
      * @return bool
      */
-    public function hasErrors()
+    public function hasErrors(): bool
     {
         return $this->getExitCode() > 0 || !empty($this->getLogs()['errors']);
     }
@@ -93,7 +93,7 @@ class Response extends AMessage
     /**
      * @return array
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         $errors = [];
         foreach (Arr::wrap($this->getLogs()['errors']) as $error) {

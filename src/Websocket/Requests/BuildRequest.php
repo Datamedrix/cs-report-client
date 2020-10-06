@@ -14,7 +14,7 @@ class BuildRequest extends Request
      * @param string|null $reportName
      * @param array       $metaData
      */
-    public function __construct($jobId, $studyId, $reportName = null, array $metaData = [])
+    public function __construct(string $jobId, string $studyId, ?string $reportName = null, array $metaData = [])
     {
         $metaData = array_merge(
             [

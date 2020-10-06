@@ -14,7 +14,7 @@ class StatusRequest extends Request
      * @param string|null $reportName
      * @param array       $metaData
      */
-    public function __construct($jobId, $studyId, $reportName = null, array $metaData = [])
+    public function __construct(string $jobId, string $studyId, ?string $reportName = null, array $metaData = [])
     {
         parent::__construct($jobId, self::JOB_TYPE_STATUS, $studyId, $reportName, $metaData);
     }

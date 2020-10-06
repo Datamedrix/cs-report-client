@@ -15,17 +15,17 @@ class Dispatcher
     /**
      * @var WebSocketClient|null
      */
-    private $wsClient = null;
+    private ?WebSocketClient $wsClient = null;
 
     /**
      * @var Configuration
      */
-    private $config;
+    private Configuration $config;
 
     /**
      * @var bool
      */
-    protected $async = false;
+    protected bool $async = false;
 
     /**
      * Dispatcher constructor.
@@ -40,7 +40,7 @@ class Dispatcher
     /**
      * @return $this
      */
-    public function async()
+    public function async(): self
     {
         $this->async = true;
 
@@ -50,7 +50,7 @@ class Dispatcher
     /**
      * @return $this
      */
-    public function await()
+    public function await(): self
     {
         $this->async = false;
 
@@ -60,7 +60,7 @@ class Dispatcher
     /**
      * @return WebSocketClient
      */
-    protected function wsClient()
+    protected function wsClient(): WebSocketClient
     {
         if ($this->wsClient === null) {
             $this->wsClient =
@@ -79,7 +79,7 @@ class Dispatcher
      *
      * @throws \Throwable
      */
-    public function runJob(ReportJob $job, $studyId = 'Clinspire', $forceRun = false)
+    public function runJob(ReportJob $job, string $studyId = 'Clinspire', bool $forceRun = false)
     {
         $report = $job->report;
         if ($forceRun === false && $report !== null && $report->active === false) {
@@ -183,7 +183,7 @@ class Dispatcher
      *
      * @return bool
      */
-    private function isStatusEmpty(array $status, $switch = 'end')
+    private function isStatusEmpty(array $status, string $switch = 'end'): bool
     {
         return empty($status) || empty($status[$switch]) || strtolower($status[$switch]) === 'none';
     }

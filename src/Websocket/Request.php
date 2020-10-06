@@ -29,13 +29,13 @@ class Request extends AMessage
     /**
      * Request constructor.
      *
-     * @param $jobId
-     * @param $jobType
-     * @param $studyId
-     * @param null  $reportName
-     * @param array $metaData
+     * @param string      $jobId
+     * @param string      $jobType
+     * @param string      $studyId
+     * @param string|null $reportName
+     * @param array       $metaData
      */
-    public function __construct($jobId, $jobType, $studyId, $reportName = null, array $metaData = [])
+    public function __construct(string $jobId, string $jobType, string $studyId, ?string $reportName = null, array $metaData = [])
     {
         $jobType = trim((string) $jobType);
         if (!in_array($jobType, self::availableJobTypes)) {

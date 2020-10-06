@@ -11,7 +11,7 @@ class ResponseFactory
      *
      * @return Response
      */
-    public static function createFromJsonString($jsonString)
+    public static function createFromJsonString(string $jsonString): Response
     {
         if (empty($jsonString)) {
             return new Response('?', '?', '?', '?');

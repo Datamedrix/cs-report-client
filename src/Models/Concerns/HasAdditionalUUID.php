@@ -12,7 +12,7 @@ trait HasAdditionalUUID
      *
      * This method will be called within the eloquent model booting life-circle.
      */
-    public static function bootHasAdditionalUUID()
+    public static function bootHasAdditionalUUID(): void
     {
         static::creating(function (EloquentModel $model) {
             if (empty($model->uuid)) {

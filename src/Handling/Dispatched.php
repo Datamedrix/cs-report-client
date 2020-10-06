@@ -9,22 +9,22 @@ class Dispatched
     /**
      * @var bool
      */
-    private $finished = false;
+    private bool $finished = false;
 
     /**
      * @var array
      */
-    private $errors = [];
+    private array $errors = [];
 
     /**
      * @var Response|null
      */
-    private $response = null;
+    private ?Response $response = null;
 
     /**
      * @var int
      */
-    private $exitCode = 0;
+    private int $exitCode = 0;
 
     /**
      * Dispatched constructor.
@@ -34,18 +34,18 @@ class Dispatched
      * @param $exitCode
      * @param array $errors
      */
-    public function __construct($finished, Response $response = null, $exitCode = 0, array $errors = [])
+    public function __construct(bool $finished, Response $response = null, int $exitCode = 0, array $errors = [])
     {
-        $this->finished = (bool) $finished;
+        $this->finished = $finished;
         $this->response = $response;
-        $this->exitCode = (int) $exitCode;
+        $this->exitCode = $exitCode;
         $this->errors = $errors;
     }
 
     /**
      * @return bool
      */
-    public function finished()
+    public function finished(): bool
     {
         return $this->finished;
     }
@@ -53,7 +53,7 @@ class Dispatched
     /**
      * @return Response|null
      */
-    public function response()
+    public function response(): ?Response
     {
         return $this->response;
     }
@@ -61,7 +61,7 @@ class Dispatched
     /**
      * @return int
      */
-    public function exitCode()
+    public function exitCode(): int
     {
         return $this->exitCode;
     }
@@ -69,7 +69,7 @@ class Dispatched
     /**
      * @return bool
      */
-    public function withErrors()
+    public function withErrors(): bool
     {
         return $this->exitCode !== 0 || !empty($this->errors);
     }
@@ -77,7 +77,7 @@ class Dispatched
     /**
      * @return array
      */
-    public function getErrors()
+    public function getErrors(): array
     {
         return $this->errors;
     }

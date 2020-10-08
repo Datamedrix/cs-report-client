@@ -154,4 +154,25 @@ class Report extends EloquentModel
 
         return ReportJob::find($this->last_build_job_id);
     }
+
+    /**
+     * returns a flat array of model instance for dxForm in DMC
+     *
+     * @return array
+     */
+    public function getFlatArray()
+    {
+        return [
+            'id' => $this->id,
+            'uuid' => $this->uuid,
+            'name' => $this->name,
+            'language' => $this->language,
+            'sql' => $this->configuration["sql"],
+            'comment' => $this->configuration["comment"],
+            'rowKeys' => $this->configuration["rowKeys"],
+            'active' => $this->active,
+            'public' => $this->public,
+        ];
+
+    }
 }

@@ -156,7 +156,7 @@ class Report extends EloquentModel
     }
 
     /**
-     * returns a flat array of model instance for dxForm in DMC
+     * returns a flat array of model instance for dxForm in DMC.
      *
      * @return array
      */
@@ -167,12 +167,12 @@ class Report extends EloquentModel
             'uuid' => $this->uuid,
             'name' => $this->name,
             'language' => $this->language,
-            'sql' => $this->configuration["sql"],
-            'comment' => $this->configuration["comment"],
-            'rowKeys' => $this->configuration["rowKeys"],
+            'sql' => $this->configuration['sql'],
+            'comment' => $this->configuration['comment'],
+            'rowKeys' => $this->configuration['rowKeys'],
+            'changeSql' => $this->configuration['ChangeSQL'],
             'active' => $this->active,
             'public' => $this->public,
         ];
-
     }
 }

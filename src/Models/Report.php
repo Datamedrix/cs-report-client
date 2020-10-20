@@ -156,23 +156,26 @@ class Report extends EloquentModel
     }
 
     /**
-     * returns a flat array of model instance for dxForm in DMC.
+     * returns a flat array of model instance for dxForm in DMC (SQL Report only).
      *
      * @return array
      */
     public function getFlatArray()
     {
-        return [
-            'id' => $this->id,
-            'uuid' => $this->uuid,
-            'name' => $this->name,
-            'language' => $this->language,
-            'sql' => $this->configuration['sql'],
-            'comment' => $this->configuration['comment'],
-            'rowKeys' => $this->configuration['rowKeys'],
-            'changeSql' => $this->configuration['ChangeSQL'],
-            'active' => $this->active,
-            'public' => $this->public,
-        ];
+        if ($this->isSqlReport()) {
+            return [
+                'id' => $this->id,
+                'uuid' => $this->uuid,
+                'name' => $this->name,
+                'language' => $this->language,
+                'sql' => $this->configuration['sql'],
+                'comment' => $this->configuration['comment'],
+                'rowKeys' => $this->configuration['rowKeys'],
+                'changeSql' => $this->configuration['ChangeSQL'],
+                'active' => $this->active,
+                'public' => $this->public,
+            ];
+        }
+        throw new \Exception('Not Implemented');
     }
 }

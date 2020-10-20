@@ -160,7 +160,7 @@ class Report extends EloquentModel
      *
      * @return array
      */
-    public function getFlatArray()
+    public function getFlatArray(): array
     {
         if ($this->isSqlReport()) {
             return [

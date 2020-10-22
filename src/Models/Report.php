@@ -171,7 +171,7 @@ class Report extends EloquentModel
                 'sql' => $this->configuration['sql'],
                 'comment' => $this->configuration['comment'],
                 'rowKeys' => $this->configuration['rowKeys'],
-                'changeSql' => $this->configuration['ChangeSQL'],
+                'ChangeSQL' => $this->configuration['ChangeSQL'],
                 'active' => $this->active,
                 'public' => $this->public,
             ];

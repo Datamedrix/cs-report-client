@@ -4,21 +4,22 @@
 DROP TABLE IF EXISTS `tblreports`;
 CREATE TABLE IF NOT EXISTS `tblreports`
 (
-    `id` bigint(20) unsigned auto_increment,
-    `uuid` varchar (36) not null,
-    `name` varchar(255) not null,
-    `language` enum('R') default 'R' not null,
-    `language_version` varchar(50) default '3.6.3' not null,
-    `configuration` json not null,
-    `status` enum('draft', 'prepared', 'building', 'ready', 'failed') default 'draft' not null,
-    `active` boolean default 0 not null,
-    `messages` text default null null,
-    `last_build_job_id` bigint(20) unsigned default null null,
-    `created_at` datetime default CURRENT_TIMESTAMP not null,
-    `created_by` bigint(20) not null,
-    `updated_at` datetime default null null,
-    `updated_by` bigint(20) default null null,
-    PRIMARY KEY (`id`)
+    id                bigint unsigned auto_increment
+    primary key,
+    uuid              varchar(36)                                                                         not null,
+    name              varchar(255)                                                                        not null,
+    language          enum ('R', 'SQL')                                         default 'SQL'             not null,
+    language_version  varchar(50)                                               default null              null,
+    configuration     json                                                                                not null,
+    status            enum ('draft', 'prepared', 'building', 'ready', 'failed') default 'draft'           not null,
+    active            tinyint(1)                                                default 1                 not null,
+    messages          text                                                                                null,
+    last_build_job_id bigint unsigned                                                                     null,
+    created_at        datetime                                                  default CURRENT_TIMESTAMP not null,
+    created_by        bigint                                                                              not null,
+    updated_at        datetime                                                                            null,
+    updated_by        bigint                                                                              null,
+    public            tinyint(1)                                                default 0                 null,
 ) ENGINE=INNODB;
 
 CREATE UNIQUE INDEX `uindex__tblreports_uuid` ON `tblreports` (`uuid`);

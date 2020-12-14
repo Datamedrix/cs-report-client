@@ -20,6 +20,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property array       $configuration
  * @property string      $status
  * @property bool        $active
+ * @property bool        $public
  * @property string|null $messages
  * @property int|null    $last_build_job_id
  * @property Carbon      $created_at
@@ -82,6 +83,7 @@ class Report extends EloquentModel
         'configuration' => 'json',
         'status' => 'string',
         'active' => 'bool',
+        'public' => 'bool',
         'messages' => 'string',
         'last_build_job_id' => 'int',
         'created_by' => 'int',
@@ -115,6 +117,24 @@ class Report extends EloquentModel
         );
     }
 
+    public function isSqlReport()
+    {
+        if ($this->language === 'SQL') {
+            return true;
+        }
+
+        return false;
+    }
+
+    public function getSqlQuery()
+    {
+        if ($this->isSqlReport()) {
+            return $this->configuration['sql'];
+        }
+
+        return null;
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Builder|EloquentModel|ReportJob|null
      */
@@ -133,5 +153,29 @@ class Report extends EloquentModel
         ;*/
 
         return ReportJob::find($this->last_build_job_id);
+    }
+
+    /**
+     * returns a flat array of model instance for dxForm in DMC (SQL Report only).
+     *
+     * @return array
+     */
+    public function getFlatArray(): array
+    {
+        if ($this->isSqlReport()) {
+            return [
+                'id' => $this->id,
+                'uuid' => $this->uuid,
+                'name' => $this->name,
+                'language' => $this->language,
+                'sql' => $this->configuration['sql'],
+                'comment' => $this->configuration['comment'],
+                'rowKeys' => $this->configuration['rowKeys'],
+                'changeSQL' => $this->configuration['changeSQL'],
+                'active' => $this->active,
+                'public' => $this->public,
+            ];
+        }
+        throw new \Exception('Not Implemented');
     }
 }

@@ -49,7 +49,7 @@ class ReportJob extends EloquentModel
     /**
      * {@inheritdoc}
      */
-    protected $table = 'tblreport_jobs';
+    protected $table = 'report_jobs';
 
     const STATUS_UNKNOWN = 'unknown';
     const STATUS_CREATED = 'created';

@@ -16,8 +16,8 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property string      $uuid
  * @property string      $name
  * @property string      $language
- * @property string      $language_version
- * @property array       $configuration
+ * @property string|null $language_version
+ * @property array|null  $configuration
  * @property string      $status
  * @property bool        $active
  * @property bool        $public
@@ -53,6 +53,7 @@ class Report extends EloquentModel
     const STATUS_FAILED = 'failed';
 
     const LANG_R = 'R';
+    const LANG_SQL = 'SQL';
 
     const OUTPUT_CSV = 'csv';
     const OUTPUT_PDF = 'pdf';
@@ -69,7 +70,7 @@ class Report extends EloquentModel
     /**
      * {@inheritdoc}
      */
-    protected $table = 'tblreports';
+    protected $table = 'reports';
 
     /**
      * {@inheritdoc}
@@ -117,19 +118,25 @@ class Report extends EloquentModel
         );
     }
 
-    public function isSqlReport()
+    /**
+     * @return bool
+     */
+    public function isSqlReport(): bool
     {
-        if ($this->language === 'SQL') {
+        if ($this->language === self::LANG_SQL) {
             return true;
         }
 
         return false;
     }
 
-    public function getSqlQuery()
+    /**
+     * @return string|null
+     */
+    public function getSqlQuery(): ?string
     {
         if ($this->isSqlReport()) {
-            return $this->configuration['sql'];
+            return $this->configuration['sql'] ?? null;
         }
 
         return null;
@@ -138,7 +145,7 @@ class Report extends EloquentModel
     /**
      * @return \Illuminate\Database\Eloquent\Builder|EloquentModel|ReportJob|null
      */
-    protected function getLastBuildJobAttribute()
+    protected function getLastBuildJobAttribute(): ?ReportJob
     {
         if (empty($this->last_build_job_id)) {
             return null;
@@ -156,9 +163,11 @@ class Report extends EloquentModel
     }
 
     /**
-     * returns a flat array of model instance for dxForm in DMC (SQL Report only).
+     * Returns a flat array of model instance for dxForm in DMC (SQL Report only).
      *
      * @return array
+     *
+     * @throws \Exception
      */
     public function getFlatArray(): array
     {
@@ -168,14 +177,15 @@ class Report extends EloquentModel
                 'uuid' => $this->uuid,
                 'name' => $this->name,
                 'language' => $this->language,
-                'sql' => $this->configuration['sql'],
-                'comment' => $this->configuration['comment'],
-                'rowKeys' => $this->configuration['rowKeys'],
-                'changeSQL' => $this->configuration['changeSQL'],
+                'sql' => $this->configuration['sql'] ?? null,
+                'comment' => $this->configuration['comment'] ?? null,
+                'rowKeys' => Arr::wrap($this->configuration['rowKeys'] ?? null),
+                'changeSQL' => (bool) $this->configuration['changeSQL'] ?? false,
                 'active' => $this->active,
                 'public' => $this->public,
             ];
         }
+
         throw new \Exception('Not Implemented');
     }
 }

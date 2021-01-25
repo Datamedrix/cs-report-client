@@ -162,8 +162,7 @@ class Report extends EloquentModel
      */
     public function getFlatArray(): array
     {
-        if ($this->isSqlReport()) {
-            return [
+        return [
                 'id' => $this->id,
                 'uuid' => $this->uuid,
                 'name' => $this->name,
@@ -175,7 +174,5 @@ class Report extends EloquentModel
                 'active' => $this->active,
                 'public' => $this->public,
             ];
-        }
-        throw new \Exception('Not Implemented');
     }
 }

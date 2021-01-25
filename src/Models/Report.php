@@ -171,8 +171,7 @@ class Report extends EloquentModel
      */
     public function getFlatArray(): array
     {
-        if ($this->isSqlReport()) {
-            return [
+        return [
                 'id' => $this->id,
                 'uuid' => $this->uuid,
                 'name' => $this->name,

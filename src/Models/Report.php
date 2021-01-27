@@ -196,7 +196,7 @@ class Report extends EloquentModel
             'updated_at' => $this->updated_at,
             'script' => $this->configuration['script'],
             'outputType' => $this->configuration['outputType'],
-            'selectedPackages' => $this->configuration['selectedPackage'],
+            'selectedPackages' => $this->configuration['selectedPackages'] ? $this->configuration['selectedPackages'] : [],
             'uploadPackage' => $this->configuration['uploadPackage'],
         ];
     }

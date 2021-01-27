@@ -153,11 +153,11 @@ abstract class AMessage implements Jsonable, Arrayable
     }
 
     /**
-     * @param string $reportName
+     * @param string|null $reportName
      *
      * @return $this
      */
-    public function setReportName(string $reportName): self
+    public function setReportName(?string $reportName): self
     {
         $this->reportName = !empty($reportName) ? trim($reportName) : null;
 

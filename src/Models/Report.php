@@ -164,6 +164,7 @@ class Report extends EloquentModel
      */
     public function getFlatArray(): array
     {
+        $cnf = $this->configuration;
         if ($this->isSqlReport()) {
             return [
                 'id' => $this->id,
@@ -175,10 +176,10 @@ class Report extends EloquentModel
                 'status' => $this->status,
                 'created_at' => $this->created_at,
                 'updated_at' => $this->updated_at,
-                'sql' => $this->configuration['sql'],
-                'comment' => $this->configuration['comment'],
-                'rowKeys' => $this->configuration['rowKeys'],
-                'changeSQL' => $this->configuration['changeSQL'],
+                'sql' => $cnf['sql'],
+                'comment' => $cnf['comment'],
+                'rowKeys' => $cnf['rowKeys'],
+                'changeSQL' => $cnf['changeSQL'],
             ];
         }
 
@@ -194,10 +195,13 @@ class Report extends EloquentModel
             'status' => $this->status,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'script' => $this->configuration['script'],
-            'outputType' => $this->configuration['outputType'],
-            'selectedPackages' => $this->configuration['selectedPackages'] ? $this->configuration['selectedPackages'] : [],
-            'uploadPackage' => $this->configuration['uploadPackage'],
+            'script' => $cnf['file_name'],
+            'outputType' => $cnf['packages']['output_type'],
+            'github_pkgs' => $cnf['packages']['github'],
+            'cran_pkgs' => $cnf['packages']['cran'],
+            'bioconductor_pkgs' => $cnf['packages']['bioconductor'],
+
+            'selectedPackages' => $this->configuration['packages'] ? $this->configuration['packages'] : [],
         ];
     }
 }

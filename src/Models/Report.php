@@ -83,6 +83,7 @@ class Report extends EloquentModel
         'language_version' => 'string',
         'configuration' => 'json',
         'status' => 'string',
+        'active' => 'bool',
         'public' => 'bool',
         'messages' => 'string',
         'last_build_job_id' => 'int',
@@ -174,12 +175,11 @@ class Report extends EloquentModel
                 'uuid' => $this->uuid,
                 'name' => $this->name,
                 'language' => $this->language,
-                'public' => $this->public,
-                'created_at' => $this->created_at,
                 'sql' => $this->configuration['sql'] ?? null,
                 'comment' => $this->configuration['comment'] ?? null,
                 'rowKeys' => $this->configuration['rowKeys'] ?? null,
                 'changeSQL' => $this->configuration['changeSQL'] ?? false,
+                'public' => $this->public,
             ];
         }
 

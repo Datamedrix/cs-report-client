@@ -193,7 +193,7 @@ class Report extends EloquentModel
             'public' => $this->public,
             'script' => $this->configuration['script'],
             'outputType' => $this->configuration['outputType'],
-            'selectedPackages' => $this->configuration['selectedPackage'],
+            'selectedPackages' => $this->configuration['selectedPackages'] ? $this->configuration['selectedPackages'] : [],
             'uploadPackage' => $this->configuration['uploadPackage'],
         ];
     }

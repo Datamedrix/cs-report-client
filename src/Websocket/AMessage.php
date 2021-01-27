@@ -133,11 +133,11 @@ abstract class AMessage implements Jsonable, Arrayable
     }
 
     /**
-     * @param int $instituteId
+     * @param int|null $instituteId
      *
      * @return $this
      */
-    public function setInstituteId(int $instituteId): self
+    public function setInstituteId(?int $instituteId): self
     {
         $this->instituteId = empty($instituteId) ? null : $instituteId;
 

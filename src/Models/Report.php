@@ -19,7 +19,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property string      $language_version
  * @property array       $configuration
  * @property string      $status
- * @property bool        $public
+ * @property bool        $active
  * @property string|null $messages
  * @property int|null    $last_build_job_id
  * @property Carbon      $created_at
@@ -82,7 +82,7 @@ class Report extends EloquentModel
         'language_version' => 'string',
         'configuration' => 'json',
         'status' => 'string',
-        'public' => 'bool',
+        'active' => 'bool',
         'messages' => 'string',
         'last_build_job_id' => 'int',
         'created_by' => 'int',
@@ -155,7 +155,7 @@ class Report extends EloquentModel
     }
 
     /**
-     * returns a flat array of model instance for dxForm in DMC.
+     * returns a flat array of model instance for dxForm in DMC (SQL Report only).
      *
      * @return array
      */
@@ -167,12 +167,11 @@ class Report extends EloquentModel
                 'uuid' => $this->uuid,
                 'name' => $this->name,
                 'language' => $this->language,
-                'public' => $this->public,
-                'created_at' => $this->created_at,
                 'sql' => $this->configuration['sql'],
                 'comment' => $this->configuration['comment'],
                 'rowKeys' => $this->configuration['rowKeys'],
                 'changeSQL' => $this->configuration['changeSQL'],
+                'public' => $this->public,
             ];
         }
 
@@ -182,9 +181,8 @@ class Report extends EloquentModel
                 'name' => $this->name,
                 'language' => $this->language,
                 'language_version' => $this->language_version,
-                'created_at' => $this->created_at,
-                'public' => $this->public,
                 'comment' => $this->configuration['comment'],
+                'public' => $this->public,
                 'script' => $this->configuration['script'],
                 'outputType' => $this->configuration['outputType'],
                 'selectedPackages' => $this->configuration['selectedPackage'],

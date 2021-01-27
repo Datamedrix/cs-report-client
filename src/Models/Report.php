@@ -19,7 +19,6 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property string      $language_version
  * @property array       $configuration
  * @property string      $status
- * @property bool        $active
  * @property bool        $public
  * @property string|null $messages
  * @property int|null    $last_build_job_id
@@ -53,6 +52,7 @@ class Report extends EloquentModel
     const STATUS_FAILED = 'failed';
 
     const LANG_R = 'R';
+    const LANG_SQL = 'SQL';
 
     const OUTPUT_CSV = 'csv';
     const OUTPUT_PDF = 'pdf';
@@ -82,7 +82,6 @@ class Report extends EloquentModel
         'language_version' => 'string',
         'configuration' => 'json',
         'status' => 'string',
-        'active' => 'bool',
         'public' => 'bool',
         'messages' => 'string',
         'last_build_job_id' => 'int',
@@ -156,23 +155,40 @@ class Report extends EloquentModel
     }
 
     /**
-     * returns a flat array of model instance for dxForm in DMC (SQL Report only).
+     * returns a flat array of model instance for dxForm in DMC.
      *
      * @return array
      */
     public function getFlatArray(): array
     {
+        if ($this->isSqlReport()) {
+            return [
+                'id' => $this->id,
+                'uuid' => $this->uuid,
+                'name' => $this->name,
+                'language' => $this->language,
+                'public' => $this->public,
+                'created_at' => $this->created_at,
+                'sql' => $this->configuration['sql'],
+                'comment' => $this->configuration['comment'],
+                'rowKeys' => $this->configuration['rowKeys'],
+                'changeSQL' => $this->configuration['changeSQL'],
+            ];
+        }
+
         return [
                 'id' => $this->id,
                 'uuid' => $this->uuid,
                 'name' => $this->name,
                 'language' => $this->language,
-                'sql' => $this->configuration['sql'],
-                'comment' => $this->configuration['comment'],
-                'rowKeys' => $this->configuration['rowKeys'],
-                'changeSQL' => $this->configuration['changeSQL'],
-                'active' => $this->active,
+                'language_version' => $this->language_version,
+                'created_at' => $this->created_at,
                 'public' => $this->public,
+                'comment' => $this->configuration['comment'],
+                'script' => $this->configuration['script'],
+                'outputType' => $this->configuration['outputType'],
+                'selectedPackages' => $this->configuration['selectedPackage'],
+                'uploadPackage' => $this->configuration['uploadPackage'],
             ];
     }
 }

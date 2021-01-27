@@ -3,6 +3,7 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -19,6 +20,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property string      $language_version
  * @property array       $configuration
  * @property string      $status
+ * @property bool        $active
  * @property bool        $public
  * @property string|null $messages
  * @property int|null    $last_build_job_id
@@ -34,7 +36,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @method static Report|null find(int $id, array $columns = ['*'])
  * @method static Report findOrFail(int $id, array $columns = ['*'])
  * @method static Report findOrNew(int $id, array $columns = ['*'])
- * @method static \Illuminate\Database\Eloquent\Collection|Report[] findMany(\Illuminate\Contracts\Support\Arrayable|array $ids, array $columns = ['*'])
+ * @method static Collection|Report[] findMany(Arrayable|array $ids, array $columns = ['*'])
  * @method static Report firstOrNew(array $attributes, array $values = [])
  * @method static Report firstOrCreate(array $attributes, array $values = [])
  * @method static Report firstOrFail(array $columns = ['*'])
@@ -82,6 +84,7 @@ class Report extends EloquentModel
         'language_version' => 'string',
         'configuration' => 'json',
         'status' => 'string',
+        'active' => 'bool',
         'public' => 'bool',
         'messages' => 'string',
         'last_build_job_id' => 'int',
@@ -171,6 +174,7 @@ class Report extends EloquentModel
                 'comment' => $this->configuration['comment'],
                 'rowKeys' => $this->configuration['rowKeys'],
                 'changeSQL' => $this->configuration['changeSQL'],
+                'active' => $this->active,
                 'public' => $this->public,
             ];
         }
@@ -182,6 +186,7 @@ class Report extends EloquentModel
             'language' => $this->language,
             'language_version' => $this->language_version,
             'comment' => $this->configuration['comment'],
+            'active' => $this->active,
             'public' => $this->public,
             'script' => $this->configuration['script'],
             'outputType' => $this->configuration['outputType'],

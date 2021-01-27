@@ -20,6 +20,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property array       $configuration
  * @property string      $status
  * @property bool        $active
+ * @property bool        $public
  * @property string|null $messages
  * @property int|null    $last_build_job_id
  * @property Carbon      $created_at
@@ -52,7 +53,6 @@ class Report extends EloquentModel
     const STATUS_FAILED = 'failed';
 
     const LANG_R = 'R';
-    const LANG_SQL = 'SQL';
 
     const OUTPUT_CSV = 'csv';
     const OUTPUT_PDF = 'pdf';
@@ -83,6 +83,7 @@ class Report extends EloquentModel
         'configuration' => 'json',
         'status' => 'string',
         'active' => 'bool',
+        'public' => 'bool',
         'messages' => 'string',
         'last_build_job_id' => 'int',
         'created_by' => 'int',

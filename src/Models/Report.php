@@ -19,7 +19,6 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @property string      $language_version
  * @property array       $configuration
  * @property string      $status
- * @property bool        $active
  * @property bool        $public
  * @property string|null $messages
  * @property int|null    $last_build_job_id
@@ -53,6 +52,7 @@ class Report extends EloquentModel
     const STATUS_FAILED = 'failed';
 
     const LANG_R = 'R';
+    const LANG_SQL = 'SQL';
 
     const OUTPUT_CSV = 'csv';
     const OUTPUT_PDF = 'pdf';
@@ -82,7 +82,6 @@ class Report extends EloquentModel
         'language_version' => 'string',
         'configuration' => 'json',
         'status' => 'string',
-        'active' => 'bool',
         'public' => 'bool',
         'messages' => 'string',
         'last_build_job_id' => 'int',
@@ -177,17 +176,17 @@ class Report extends EloquentModel
         }
 
         return [
-                'id' => $this->id,
-                'uuid' => $this->uuid,
-                'name' => $this->name,
-                'language' => $this->language,
-                'language_version' => $this->language_version,
-                'comment' => $this->configuration['comment'],
-                'public' => $this->public,
-                'script' => $this->configuration['script'],
-                'outputType' => $this->configuration['outputType'],
-                'selectedPackages' => $this->configuration['selectedPackage'],
-                'uploadPackage' => $this->configuration['uploadPackage'],
-            ];
+            'id' => $this->id,
+            'uuid' => $this->uuid,
+            'name' => $this->name,
+            'language' => $this->language,
+            'language_version' => $this->language_version,
+            'comment' => $this->configuration['comment'],
+            'public' => $this->public,
+            'script' => $this->configuration['script'],
+            'outputType' => $this->configuration['outputType'],
+            'selectedPackages' => $this->configuration['selectedPackage'],
+            'uploadPackage' => $this->configuration['uploadPackage'],
+        ];
     }
 }

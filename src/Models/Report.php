@@ -3,8 +3,8 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
-use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
@@ -170,12 +170,14 @@ class Report extends EloquentModel
                 'uuid' => $this->uuid,
                 'name' => $this->name,
                 'language' => $this->language,
+                'active' => $this->active,
+                'public' => $this->public,
+                'status' => $this->status,
+                'created_at' => $this->created_at,
                 'sql' => $this->configuration['sql'],
                 'comment' => $this->configuration['comment'],
                 'rowKeys' => $this->configuration['rowKeys'],
                 'changeSQL' => $this->configuration['changeSQL'],
-                'active' => $this->active,
-                'public' => $this->public,
             ];
         }
 
@@ -188,6 +190,8 @@ class Report extends EloquentModel
             'comment' => $this->configuration['comment'],
             'active' => $this->active,
             'public' => $this->public,
+            'status' => $this->status,
+            'created_at' => $this->created_at,
             'script' => $this->configuration['script'],
             'outputType' => $this->configuration['outputType'],
             'selectedPackages' => $this->configuration['selectedPackage'],

@@ -71,7 +71,7 @@ class Report extends EloquentModel
     /**
      * {@inheritdoc}
      */
-    protected $table = 'tblreports';
+    protected $table = 'reports';
 
     /**
      * {@inheritdoc}

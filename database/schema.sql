@@ -1,8 +1,8 @@
 --
--- tblreports
+-- reports
 --
-DROP TABLE IF EXISTS `tblreports`;
-CREATE TABLE IF NOT EXISTS `tblreports`
+DROP TABLE IF EXISTS `reports`;
+CREATE TABLE IF NOT EXISTS `reports`
 (
     id                bigint unsigned auto_increment
     primary key,
@@ -22,18 +22,18 @@ CREATE TABLE IF NOT EXISTS `tblreports`
     public            tinyint(1)                                                default 0                 null,
 ) ENGINE=INNODB;
 
-CREATE UNIQUE INDEX `uindex__tblreports_uuid` ON `tblreports` (`uuid`);
-CREATE UNIQUE INDEX `uindex__tblreports_name` ON `tblreports` (`name`);
-CREATE INDEX `index__tblreports_language` ON tblreports (`language`);
-CREATE INDEX `index__tblreports_status` ON tblreports (`status`);
-CREATE INDEX `index__tblreports_active` ON tblreports (`active`);
-CREATE INDEX `index__tblreports_last_build_job` ON tblreports (`last_build_job_id`);
+CREATE UNIQUE INDEX `uindex__reports_uuid` ON `reports` (`uuid`);
+CREATE UNIQUE INDEX `uindex__reports_name` ON `reports` (`name`);
+CREATE INDEX `index__reports_language` ON reports (`language`);
+CREATE INDEX `index__reports_status` ON reports (`status`);
+CREATE INDEX `index__reports_active` ON reports (`active`);
+CREATE INDEX `index__reports_last_build_job` ON reports (`last_build_job_id`);
 
 --
--- tblreport_jobs
+-- report_jobs
 --
-DROP TABLE IF EXISTS `tblreport_jobs`;
-CREATE TABLE IF NOT EXISTS `tblreport_jobs`
+DROP TABLE IF EXISTS `report_jobs`;
+CREATE TABLE IF NOT EXISTS `report_jobs`
 (
     `id` bigint(20) unsigned auto_increment,
     `uuid` varchar (36) not null,
@@ -52,20 +52,20 @@ CREATE TABLE IF NOT EXISTS `tblreport_jobs`
     `started_at` datetime default null null,
     `finished_at` datetime default null null,
     PRIMARY KEY (`id`),
-    FOREIGN KEY (`report_id`) references `tblreports` (`id`)
+    FOREIGN KEY (`report_id`) references `reports` (`id`)
         on delete cascade
         on update cascade
 ) ENGINE=INNODB;
 
-CREATE UNIQUE INDEX `uindex__tblreport_jobs_uuid` ON `tblreport_jobs` (`uuid`);
-CREATE INDEX `index__tblreport_jobs_report` ON tblreport_jobs (`report_id`);
-CREATE INDEX `index__tblreport_jobs_institute` ON tblreport_jobs (`institute_id`);
-CREATE INDEX `index__tblreport_jobs_type` ON tblreport_jobs (`type`);
-CREATE INDEX `index__tblreport_jobs_status` ON tblreport_jobs (`status`);
+CREATE UNIQUE INDEX `uindex__report_jobs_uuid` ON `report_jobs` (`uuid`);
+CREATE INDEX `index__report_jobs_report` ON report_jobs (`report_id`);
+CREATE INDEX `index__report_jobs_institute` ON report_jobs (`institute_id`);
+CREATE INDEX `index__report_jobs_type` ON report_jobs (`type`);
+CREATE INDEX `index__report_jobs_status` ON report_jobs (`status`);
 
-ALTER TABLE `tblreports`
-    ADD CONSTRAINT `tblreports_tblreport_jobs__fk`
-        FOREIGN KEY (`last_build_job_id`) REFERENCES `tblreport_jobs` (`id`)
+ALTER TABLE `reports`
+    ADD CONSTRAINT `reports_report_jobs__fk`
+        FOREIGN KEY (`last_build_job_id`) REFERENCES `report_jobs` (`id`)
             ON UPDATE cascade
             ON DELETE set null
 ;

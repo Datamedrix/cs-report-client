@@ -166,24 +166,38 @@ class Report extends EloquentModel
      * Returns a flat array of model instance for dxForm in DMC (SQL Report only).
      *
      * @return array
-     *
-     * @throws \Exception
      */
     public function getFlatArray(): array
     {
+        if ($this->isSqlReport()) {
+            return [
+                'id' => $this->id,
+                'uuid' => $this->uuid,
+                'name' => $this->name,
+                'language' => $this->language,
+                'public' => $this->public,
+                'created_at' => $this->created_at,
+                'sql' => $this->configuration['sql'] ?? null,
+                'comment' => $this->configuration['comment'] ?? null,
+                'rowKeys' => $this->configuration['rowKeys'] ?? null,
+                'changeSQL' => $this->configuration['changeSQL'] ?? false,
+            ];
+        }
+
         return [
                 'id' => $this->id,
                 'uuid' => $this->uuid,
                 'name' => $this->name,
                 'language' => $this->language,
-                'sql' => $this->configuration['sql'] ?? null,
-                'comment' => $this->configuration['comment'] ?? null,
-                'rowKeys' => Arr::wrap($this->configuration['rowKeys'] ?? null),
-                'changeSQL' => (bool) $this->configuration['changeSQL'] ?? false,
-                'active' => $this->active,
+                'language_version' => $this->language_version,
+                'created_at' => $this->created_at,
                 'public' => $this->public,
+                'comment' => $this->configuration['comment'],
+                'script' => $this->configuration['script'],
+                'outputType' => $this->configuration['outputType'],
+                'selectedPackages' => $this->configuration['selectedPackage'],
+                'uploadPackage' => $this->configuration['uploadPackage'],
             ];
-        }
 
         throw new \Exception('Not Implemented');
     }

@@ -196,7 +196,7 @@ class Report extends EloquentModel
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'script' => [],
-            'outputType' => $cnf['output_type'],
+            'outputType' => $cnf['outputType'],
             'github_pkgs' => $cnf['packages']['github'],
             'cran_pkgs' => $cnf['packages']['cran'],
             'bioconductor_pkgs' => $cnf['packages']['bioconductor'],

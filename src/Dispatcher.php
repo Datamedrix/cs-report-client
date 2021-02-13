@@ -187,4 +187,12 @@ class Dispatcher
     {
         return empty($status) || empty($status[$switch]) || strtolower($status[$switch]) === 'none';
     }
+
+    /**
+     * Force the Websocket to close.
+     */
+    public function disconnect()
+    {
+        $this->wsClient()->close();
+    }
 }

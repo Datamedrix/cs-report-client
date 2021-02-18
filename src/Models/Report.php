@@ -3,6 +3,9 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
+use DMX\Clinspire\Report\Client\Exceptions\FilePermissionException;
+use DMX\Clinspire\Report\Client\Exceptions\FileToLargeException;
+use http\Exception\RuntimeException;
 use Illuminate\Http\Response;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;
@@ -224,6 +227,8 @@ class Report extends EloquentModel
      * @param string $scriptsPath
      * @param array $configuration
      * @return array
+     * @throws FilePermissionException
+     * @throws FileToLargeException
      */
     public function handleFileUpload(array $files, array $allowedFileSizes, string $scriptsPath, array $configuration) : array
     {
@@ -231,7 +236,7 @@ class Report extends EloquentModel
             // check file size
             // cannot be checked in front-end because that doesn't work with onSubmit
             if ($file['size'] > $allowedFileSizes[$type]) {
-                return http_response_code(Response::HTTP_REQUEST_ENTITY_TOO_LARGE);
+                throw new FileToLargeException("File exceeds the maximum size of $allowedFileSizes[$type].");
             }
 
             $targetFile = $scriptsPath . '/' . basename($file['name']);
@@ -244,7 +249,7 @@ class Report extends EloquentModel
 
             // copy files to target location
             if (move_uploaded_file($file['tmp_name'], $targetFile) === false) {
-                return http_response_code(Response::HTTP_UNAUTHORIZED);
+                throw new FilePermissionException("File could not be moved");
             }
             chmod($targetFile, 0777);
 

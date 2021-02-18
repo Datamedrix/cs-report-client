@@ -213,8 +213,8 @@ class Report extends EloquentModel
                 'public' => $this->public,
                 'script' => $this->configuration['script'] ?? null,
                 'outputType' => $this->configuration['output_type'] ?? null,
-                'selectedPackages' => $this->configuration['selectedPackage'] ?? null,
-                'uploadPackage' => $this->configuration['uploadPackage'] ?? null,
+                'selectedPackages' => $this->configuration['selectedPackage'] ?? [],
+                'uploadPackage' => $this->configuration['uploadPackage'] ?? [],
             ];
         }
         throw new \Exception("not Implemented");

@@ -176,9 +176,11 @@ class Report extends EloquentModel
     }
 
     /**
-     * Returns a flat array of model instance for dxForm in DMC (SQL Report only).
+     * Returns a flat array of model instance for dxForm in DMC.
      *
      * @return array
+     *
+     *  @throws \Exception
      */
     public function getFlatArray(): array
     {
@@ -190,7 +192,7 @@ class Report extends EloquentModel
                 'language' => $this->language,
                 'sql' => $this->configuration['sql'] ?? null,
                 'comment' => $this->configuration['comment'] ?? null,
-                'rowKeys' => $this->configuration['rowKeys'] ?? null,
+                'rowKeys' =>  Arr::wrap($this->configuration['rowKeys'] ?? null),
                 'changeSQL' => $this->configuration['changeSQL'] ?? false,
                 'public' => $this->public,
             ];

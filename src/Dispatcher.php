@@ -187,5 +187,4 @@ class Dispatcher
     {
         return empty($status) || empty($status[$switch]) || strtolower($status[$switch]) === 'none';
     }
-
 }

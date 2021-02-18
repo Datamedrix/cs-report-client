@@ -3,6 +3,7 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
+use Illuminate\Http\Response;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Collection;
@@ -214,5 +215,39 @@ class Report extends EloquentModel
             ];
         }
         throw new \Exception("not Implemented");
+    }
+
+    public function handleFileUpload($files, $allowedFileSizes, $scriptsPath, &$configuration){
+        foreach ($files as $type => $file) {
+            // check file size
+            // cannot be checked in front-end because that doesn't work with onSubmit
+            if ($file['size'] > $allowedFileSizes[$type]) {
+                return http_response_code(Response::HTTP_REQUEST_ENTITY_TOO_LARGE);
+            }
+
+            $targetFile = $scriptsPath . '/' . basename($file['name']);
+
+            // Check if file already exists
+            if (file_exists($targetFile)) {
+                // delete existing file
+                unlink($targetFile);
+            }
+
+            // copy files to target location
+            if (move_uploaded_file($file['tmp_name'], $targetFile) === false) {
+                return http_response_code(Response::HTTP_UNAUTHORIZED);
+            }
+            chmod($targetFile, 0777);
+
+            switch ($type) {
+                case 'script':
+                    $configuration['file_name'] = $file['name'];
+                    break;
+                case 'uploadPackage':
+                    $configuration['packages']['source'] = [$file['name']];
+                    break;
+                default:
+            }
+        }
     }
 }

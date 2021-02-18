@@ -3,6 +3,7 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -35,7 +36,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @method static Report|null find(int $id, array $columns = ['*'])
  * @method static Report findOrFail(int $id, array $columns = ['*'])
  * @method static Report findOrNew(int $id, array $columns = ['*'])
- * @method static \Illuminate\Database\Eloquent\Collection|Report[] findMany(\Illuminate\Contracts\Support\Arrayable|array $ids, array $columns = ['*'])
+ * @method static Collection|Report[] findMany(Arrayable|array $ids, array $columns = ['*'])
  * @method static Report firstOrNew(array $attributes, array $values = [])
  * @method static Report firstOrCreate(array $attributes, array $values = [])
  * @method static Report firstOrFail(array $columns = ['*'])
@@ -131,6 +132,18 @@ class Report extends EloquentModel
     }
 
     /**
+     * @return bool
+     */
+    public function isRReport(): bool
+    {
+        if ($this->language === self::LANG_R) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
      * @return string|null
      */
     public function getSqlQuery(): ?string
@@ -183,18 +196,21 @@ class Report extends EloquentModel
             ];
         }
 
-        return [
-            'id' => $this->id,
-            'uuid' => $this->uuid,
-            'name' => $this->name,
-            'language' => $this->language,
-            'language_version' => $this->language_version,
-            'comment' => $this->configuration['comment'],
-            'public' => $this->public,
-            'script' => $this->configuration['script'],
-            'outputType' => $this->configuration['outputType'],
-            'selectedPackages' => $this->configuration['selectedPackages'] ? $this->configuration['selectedPackages'] : [],
-            'uploadPackage' => $this->configuration['uploadPackage'],
-        ];
+        if ($this->isRReport()){
+            return [
+                'id' => $this->id,
+                'uuid' => $this->uuid,
+                'name' => $this->name,
+                'language' => $this->language,
+                'language_version' => $this->language_version,
+                'comment' => $this->configuration['comment'],
+                'public' => $this->public,
+                'script' => $this->configuration['script'] ?? null,
+                'outputType' => $this->configuration['outputType'] ?? null,
+                'selectedPackages' => $this->configuration['selectedPackage'] ?? null,
+                'uploadPackage' => $this->configuration['uploadPackage'] ?? null,
+            ];
+        }
+        throw new \Exception("not Implemented");
     }
 }

@@ -211,7 +211,7 @@ class Report extends EloquentModel
                 'language_version' => $this->language_version,
                 'comment' => $this->configuration['comment'],
                 'public' => $this->public,
-                'script' => [$this->configuration['script']] ?? [],
+                'script' => [$this->configuration['file_name']] ?? [],
                 'outputType' => $this->configuration['output_type'] ?? null,
                 'selectedPackages' => $this->configuration['selectedPackage'] ?? [],
                 'uploadPackage' => $this->configuration['uploadPackage'] ?? [],

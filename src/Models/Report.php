@@ -217,7 +217,16 @@ class Report extends EloquentModel
         throw new \Exception("not Implemented");
     }
 
-    public function handleFileUpload($files, $allowedFileSizes, $scriptsPath, &$configuration){
+
+    /**
+     * @param array $files
+     * @param array $allowedFileSizes
+     * @param string $scriptsPath
+     * @param array $configuration
+     * @return array
+     */
+    public function handleFileUpload(array $files, array $allowedFileSizes, string $scriptsPath, array $configuration) : array
+    {
         foreach ($files as $type => $file) {
             // check file size
             // cannot be checked in front-end because that doesn't work with onSubmit
@@ -249,5 +258,6 @@ class Report extends EloquentModel
                 default:
             }
         }
+        return $configuration;
     }
 }

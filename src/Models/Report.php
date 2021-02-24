@@ -3,16 +3,14 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
-use DMX\Clinspire\Report\Client\Exceptions\FilePermissionException;
-use DMX\Clinspire\Report\Client\Exceptions\FileToLargeException;
-use http\Exception\RuntimeException;
-use Illuminate\Http\Response;
-use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
+use DMX\Clinspire\Report\Client\Exceptions\FileToLargeException;
 use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
+use DMX\Clinspire\Report\Client\Exceptions\FilePermissionException;
 
 /**
  * Class Report.
@@ -183,54 +181,60 @@ class Report extends EloquentModel
      * Returns a flat array of model instance for dxForm in DMC.
      *
      * @return array
-     *
-     *  @throws \Exception
      */
     public function getFlatArray(): array
     {
+        $common = [
+            'id' => $this->id,
+            'uuid' => $this->uuid,
+            'name' => $this->name,
+            'language' => $this->language,
+            'language_version' => $this->language_version,
+            'public' => $this->public,
+            'active' => $this->active,
+            'status' => $this->status,
+        ];
+
         if ($this->isSqlReport()) {
-            return [
-                'id' => $this->id,
-                'uuid' => $this->uuid,
-                'name' => $this->name,
-                'language' => $this->language,
-                'sql' => $this->configuration['sql'] ?? null,
-                'comment' => $this->configuration['comment'] ?? null,
-                'rowKeys' =>  Arr::wrap($this->configuration['rowKeys'] ?? null),
-                'changeSQL' => $this->configuration['changeSQL'] ?? false,
-                'public' => $this->public,
-            ];
+            return array_merge(
+                $common,
+                [
+                    'sql' => $this->configuration['sql'] ?? null,
+                    'comment' => $this->configuration['comment'] ?? null,
+                    'rowKeys' => Arr::wrap($this->configuration['rowKeys'] ?? null),
+                    'changeSQL' => $this->configuration['changeSQL'] ?? false,
+                ]
+            );
         }
 
-        if ($this->isRReport()){
-            return [
-                'id' => $this->id,
-                'uuid' => $this->uuid,
-                'name' => $this->name,
-                'language' => $this->language,
-                'language_version' => $this->language_version,
-                'comment' => $this->configuration['comment'],
-                'public' => $this->public,
-                'script' => [$this->configuration['file_name']] ?? [],
-                'outputType' => $this->configuration['output_type'] ?? null,
-                'selectedPackages' => $this->configuration['selectedPackage'] ?? [],
-                'uploadPackage' => $this->configuration['uploadPackage'] ?? [],
-            ];
+        if ($this->isRReport()) {
+            return array_merge(
+                $common,
+                [
+                    'comment' => $this->configuration['comment'],
+                    'script' => [$this->configuration['file_name']] ?? [],
+                    'outputType' => $this->configuration['output_type'] ?? null,
+                    'selectedPackages' => $this->configuration['selectedPackage'] ?? [],
+                    'uploadPackage' => $this->configuration['uploadPackage'] ?? [],
+                ]
+            );
         }
-        throw new \Exception("not Implemented");
+
+        return $common;
     }
 
-
     /**
-     * @param array $files
-     * @param array $allowedFileSizes
+     * @param array  $files
+     * @param array  $allowedFileSizes
      * @param string $scriptsPath
-     * @param array $configuration
+     * @param array  $configuration
+     *
      * @return array
+     *
      * @throws FilePermissionException
      * @throws FileToLargeException
      */
-    public function handleFileUpload(array $files, array $allowedFileSizes, string $scriptsPath, array $configuration) : array
+    public function handleFileUpload(array $files, array $allowedFileSizes, string $scriptsPath, array $configuration): array
     {
         foreach ($files as $type => $file) {
             // check file size
@@ -249,7 +253,7 @@ class Report extends EloquentModel
 
             // copy files to target location
             if (move_uploaded_file($file['tmp_name'], $targetFile) === false) {
-                throw new FilePermissionException("File could not be moved");
+                throw new FilePermissionException('File could not be moved.');
             }
             chmod($targetFile, 0777);
 
@@ -261,8 +265,10 @@ class Report extends EloquentModel
                     $configuration['packages']['source'] = [$file['name']];
                     break;
                 default:
+                    break;
             }
         }
+
         return $configuration;
     }
 }

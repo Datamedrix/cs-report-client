@@ -3,6 +3,11 @@
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
+use DMX\Clinspire\Report\Client\Exceptions\FilePermissionException;
+use DMX\Clinspire\Report\Client\Exceptions\FileToLargeException;
+use http\Exception\RuntimeException;
+use Illuminate\Http\Response;
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -35,7 +40,7 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  * @method static Report|null find(int $id, array $columns = ['*'])
  * @method static Report findOrFail(int $id, array $columns = ['*'])
  * @method static Report findOrNew(int $id, array $columns = ['*'])
- * @method static \Illuminate\Database\Eloquent\Collection|Report[] findMany(\Illuminate\Contracts\Support\Arrayable|array $ids, array $columns = ['*'])
+ * @method static Collection|Report[] findMany(Arrayable|array $ids, array $columns = ['*'])
  * @method static Report firstOrNew(array $attributes, array $values = [])
  * @method static Report firstOrCreate(array $attributes, array $values = [])
  * @method static Report firstOrFail(array $columns = ['*'])
@@ -131,6 +136,18 @@ class Report extends EloquentModel
     }
 
     /**
+     * @return bool
+     */
+    public function isRReport(): bool
+    {
+        if ($this->language === self::LANG_R) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
      * @return string|null
      */
     public function getSqlQuery(): ?string
@@ -163,11 +180,11 @@ class Report extends EloquentModel
     }
 
     /**
-     * Returns a flat array of model instance for dxForm in DMC (SQL Report only).
+     * Returns a flat array of model instance for dxForm in DMC.
      *
      * @return array
      *
-     * @throws \Exception
+     *  @throws \Exception
      */
     public function getFlatArray(): array
     {
@@ -179,13 +196,73 @@ class Report extends EloquentModel
                 'language' => $this->language,
                 'sql' => $this->configuration['sql'] ?? null,
                 'comment' => $this->configuration['comment'] ?? null,
-                'rowKeys' => Arr::wrap($this->configuration['rowKeys'] ?? null),
-                'changeSQL' => (bool) $this->configuration['changeSQL'] ?? false,
-                'active' => $this->active,
+                'rowKeys' =>  Arr::wrap($this->configuration['rowKeys'] ?? null),
+                'changeSQL' => $this->configuration['changeSQL'] ?? false,
                 'public' => $this->public,
             ];
         }
 
-        throw new \Exception('Not Implemented');
+        if ($this->isRReport()){
+            return [
+                'id' => $this->id,
+                'uuid' => $this->uuid,
+                'name' => $this->name,
+                'language' => $this->language,
+                'language_version' => $this->language_version,
+                'comment' => $this->configuration['comment'],
+                'public' => $this->public,
+                'script' => [$this->configuration['file_name']] ?? [],
+                'outputType' => $this->configuration['output_type'] ?? null,
+                'selectedPackages' => $this->configuration['selectedPackage'] ?? [],
+                'uploadPackage' => $this->configuration['uploadPackage'] ?? [],
+            ];
+        }
+        throw new \Exception("not Implemented");
+    }
+
+
+    /**
+     * @param array $files
+     * @param array $allowedFileSizes
+     * @param string $scriptsPath
+     * @param array $configuration
+     * @return array
+     * @throws FilePermissionException
+     * @throws FileToLargeException
+     */
+    public function handleFileUpload(array $files, array $allowedFileSizes, string $scriptsPath, array $configuration) : array
+    {
+        foreach ($files as $type => $file) {
+            // check file size
+            // cannot be checked in front-end because that doesn't work with onSubmit
+            if ($file['size'] > $allowedFileSizes[$type]) {
+                throw new FileToLargeException("File exceeds the maximum size of $allowedFileSizes[$type].");
+            }
+
+            $targetFile = $scriptsPath . '/' . basename($file['name']);
+
+            // Check if file already exists
+            if (file_exists($targetFile)) {
+                // delete existing file
+                unlink($targetFile);
+            }
+
+            // copy files to target location
+            if (move_uploaded_file($file['tmp_name'], $targetFile) === false) {
+                throw new FilePermissionException("File could not be moved");
+            }
+            chmod($targetFile, 0777);
+
+            switch ($type) {
+                case 'script':
+                    $configuration['file_name'] = $file['name'];
+                    break;
+                case 'uploadPackage':
+                    $configuration['packages']['source'] = [$file['name']];
+                    break;
+                default:
+            }
+        }
+        return $configuration;
     }
 }

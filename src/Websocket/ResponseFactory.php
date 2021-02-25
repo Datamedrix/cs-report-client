@@ -56,9 +56,9 @@ class ResponseFactory
         );
 
         return $response
-            ->setExitCode($data['exit_code'])
-            ->setStatus($data['status'])
-            ->setLogs($data['logs'])
+            ->setExitCode((int) ($data['exit_code'] ?? 0))
+            ->setStatus(Arr::wrap($data['status'] ?? []))
+            ->setLogs(Arr::wrap($data['logs'] ?? []))
         ;
     }
 }

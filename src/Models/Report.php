@@ -212,7 +212,7 @@ class Report extends EloquentModel
                 $common,
                 [
                     'comment' => $this->configuration['comment'],
-                    'script' => [$this->configuration['file_name']] ?? [],
+                    'script' => [],
                     'outputType' => $this->configuration['output_type'] ?? null,
                     'selectedPackages' => $this->configuration['selectedPackage'] ?? [],
                     'uploadPackage' => $this->configuration['uploadPackage'] ?? [],

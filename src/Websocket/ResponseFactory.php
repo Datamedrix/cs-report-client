@@ -48,11 +48,11 @@ class ResponseFactory
         );
 
         $response = new Response(
-            $data['job_id'],
-            $data['job_type'],
-            $data['study_id'],
-            $data['report_name'],
-            Arr::wrap($data['meta'])
+            $data['job_id'] ?? 'unknown',
+            $data['job_type'] ?? 'unknown',
+            $data['study_id'] ?? 'unknown',
+            $data['report_name'] ?? null,
+            Arr::wrap($data['meta'] ?? [])
         );
 
         return $response

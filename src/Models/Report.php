@@ -193,6 +193,7 @@ class Report extends EloquentModel
             'public' => $this->public,
             'active' => $this->active,
             'status' => $this->status,
+            'updated_at' => $this->updated_at,
         ];
 
         if ($this->isSqlReport()) {

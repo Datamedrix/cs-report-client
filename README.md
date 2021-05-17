@@ -4,7 +4,7 @@ The client library to use the Clinspire Report Service.
 
 ## Requirements
 
-* PHP >= 5.6
+* PHP >= 7.4.1
 * Composer >= 1.8
 
 ## Development - Getting Started

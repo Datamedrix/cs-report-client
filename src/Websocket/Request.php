@@ -1,21 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 namespace DMX\Clinspire\Report\Client\Websocket;
 
 use Carbon\Carbon;
 
 class Request extends AMessage
 {
-    const JOB_TYPE_BUILD = 'build';
-    const JOB_TYPE_PACKAGES = 'packages';
-    const JOB_TYPE_START = 'start';
-    const JOB_TYPE_STATUS = 'status';
-    const JOB_TYPE_STOP = 'stop';
-    const JOB_TYPE_DELETE_JOB = 'delete-job';
-    const JOB_TYPE_DELETE_IMAGE = 'delete-image';
-    const JOB_TYPE_CSV2RDS = 'csv2rds';
+    public const JOB_TYPE_BUILD = 'build';
+    public const JOB_TYPE_PACKAGES = 'packages';
+    public const JOB_TYPE_START = 'start';
+    public const JOB_TYPE_STATUS = 'status';
+    public const JOB_TYPE_STOP = 'stop';
+    public const JOB_TYPE_DELETE_JOB = 'delete-job';
+    public const JOB_TYPE_DELETE_IMAGE = 'delete-image';
+    public const JOB_TYPE_CSV2RDS = 'csv2rds';
 
-    const availableJobTypes = [
+    public const availableJobTypes = [
         self::JOB_TYPE_BUILD,
         self::JOB_TYPE_PACKAGES,
         self::JOB_TYPE_START,
@@ -37,7 +39,7 @@ class Request extends AMessage
      */
     public function __construct(string $jobId, string $jobType, string $studyId, ?string $reportName = null, array $metaData = [])
     {
-        $jobType = trim((string) $jobType);
+        $jobType = trim($jobType);
         if (!in_array($jobType, self::availableJobTypes)) {
             throw new \BadMethodCallException('The designated job type "' . $jobType . '" is not recognised.');
         }

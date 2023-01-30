@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace DMX\Clinspire\Report\Client\Models;
 
 use Carbon\Carbon;
@@ -32,15 +34,15 @@ use DMX\Clinspire\Report\Client\Models\Concerns\HasAdditionalUUID;
  *
  * Methods
  *
- * @method static ReportJob|null find(int $id, array $columns = ['*'])
- * @method static ReportJob findOrFail(int $id, array $columns = ['*'])
- * @method static ReportJob findOrNew(int $id, array $columns = ['*'])
+ * @method static ReportJob|null                                       find(int $id, array $columns = ['*'])
+ * @method static ReportJob                                            findOrFail(int $id, array $columns = ['*'])
+ * @method static ReportJob                                            findOrNew(int $id, array $columns = ['*'])
  * @method static \Illuminate\Database\Eloquent\Collection|ReportJob[] findMany(\Illuminate\Contracts\Support\Arrayable|array $ids, array $columns = ['*'])
- * @method static ReportJob firstOrNew(array $attributes, array $values = [])
- * @method static ReportJob firstOrCreate(array $attributes, array $values = [])
- * @method static ReportJob firstOrFail(array $columns = ['*'])
- * @method static ReportJob firstOr(array $columns = ['*'], \Closure $callback = null)
- * @method static ReportJob updateOrCreate(array $attributes, array $values = [])
+ * @method static ReportJob                                            firstOrNew(array $attributes, array $values = [])
+ * @method static ReportJob                                            firstOrCreate(array $attributes, array $values = [])
+ * @method static ReportJob                                            firstOrFail(array $columns = ['*'])
+ * @method static ReportJob                                            firstOr(array $columns = ['*'], \Closure $callback = null)
+ * @method static ReportJob                                            updateOrCreate(array $attributes, array $values = [])
  */
 class ReportJob extends EloquentModel
 {
@@ -51,13 +53,13 @@ class ReportJob extends EloquentModel
      */
     protected $table = 'report_jobs';
 
-    const STATUS_UNKNOWN = 'unknown';
-    const STATUS_CREATED = 'created';
-    const STATUS_RUNNING = 'running';
-    const STATUS_FINISHED = 'finished';
-    const STATUS_FAILED = 'failed';
+    public const STATUS_UNKNOWN = 'unknown';
+    public const STATUS_CREATED = 'created';
+    public const STATUS_RUNNING = 'running';
+    public const STATUS_FINISHED = 'finished';
+    public const STATUS_FAILED = 'failed';
 
-    const availableJobTypes = Request::availableJobTypes;
+    public const availableJobTypes = Request::availableJobTypes;
 
     /**
      * {@inheritdoc}
@@ -91,7 +93,7 @@ class ReportJob extends EloquentModel
     /**
      * @var array
      */
-    protected $metaData = [];
+    protected array $metaData = [];
 
     /**
      * @return BelongsTo

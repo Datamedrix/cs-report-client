@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace DMX\Clinspire\Report\Client;
 
 use Carbon\Carbon;
@@ -146,7 +148,7 @@ class Dispatcher
                                 }
                             }
 
-                            if (!$this->isStatusEmpty($response->getStatus(), 'end')) {
+                            if (!$this->isStatusEmpty($response->getStatus())) {
                                 $job->status = ReportJob::STATUS_FINISHED;
                                 $finished = true;
                             }

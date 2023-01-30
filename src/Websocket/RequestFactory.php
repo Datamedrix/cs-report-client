@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace DMX\Clinspire\Report\Client\Websocket;
 
 use DMX\Clinspire\Report\Client\Models\ReportJob;
@@ -22,7 +24,7 @@ class RequestFactory
      *
      * @return Request|BuildRequest|PackagesRequest|StartRequest|StatusRequest
      */
-    public static function createRequest(string $jobId, string $jobType, string $studyId = 'Clinspire', ?string $reportName = null, array $metaData = [])
+    public static function createRequest(string $jobId, string $jobType, string $studyId = 'Clinspire', ?string $reportName = null, array $metaData = []): Request
     {
         switch (trim($jobType)) {
             case Request::JOB_TYPE_BUILD:
@@ -61,7 +63,7 @@ class RequestFactory
      *
      * @return Request
      */
-    public static function createRequestByJob(ReportJob $job, $studyId = 'Clinspire')
+    public static function createRequestByJob(ReportJob $job, string $studyId = 'Clinspire'): Request
     {
         return self::createRequest(
             $job->uuid,

@@ -178,6 +178,30 @@ class Report extends EloquentModel
     }
 
     /**
+     * Get the the last job associated with the report.
+     */
+    public function getLastJob()
+    {
+        return $this->hasOne(ReportJob::class)->where("report_id", "=", $this->id)->latest()->first();
+    }
+
+    /**
+     * Get the last finished or failed (if not a build job) job associated with the report.
+     *
+     * @return \Illuminate\Database\Eloquent\Builder|EloquentModel|\Illuminate\Database\Eloquent\Relations\HasOne|object|null
+     */
+    public function getLastFinishedJob()
+    {
+        return $this->hasOne(ReportJob::class)
+            ->where("report_id", "=", $this->id)
+            ->where("status", "=", "finished")
+            ->orWhere(function ($query){
+                $query->where("status", "=", "failed")->where("type", "!=", "build");
+            })
+            ->latest()->first();
+    }
+
+    /**
      * Returns a flat array of model instance for dxForm in DMC.
      *
      * @return array

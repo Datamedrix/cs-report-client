@@ -275,4 +275,26 @@ class Report extends EloquentModel
 
         return $configuration;
     }
+
+    /**
+     * Get the  last job associated with the report.
+     */
+    public function getLastJob()
+    {
+        return $this->hasOne(ReportJob::class)->where("report_id", "=", $this->id)->latest()->first();
+    }
+
+    /**
+     * Get the last finished or failed (if not a build job) job associated with the report.
+     */
+    public function getLastFinishedJob()
+    {
+        return $this->hasOne(ReportJob::class)
+            ->where("report_id", "=", $this->id)
+            ->where("status", "=", "finished")
+            ->orWhere(function ($query){
+                $query->where("status", "=", "failed")->where("type", "!=", "build");
+            })
+            ->latest()->first();
+    }
 }

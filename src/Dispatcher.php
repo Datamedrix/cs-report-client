@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DMX\Clinspire\Report\Client;
 
 use Carbon\Carbon;
+use DMX\Clinspire\Report\Client\Websocket\Request;
 use Illuminate\Support\Arr;
 use WebSocket\Client as WebSocketClient;
 use DMX\Clinspire\Report\Client\Models\ReportJob;
@@ -74,14 +75,14 @@ class Dispatcher
 
     /**
      * @param ReportJob $job
-     * @param string    $studyId
-     * @param bool      $forceRun
+     * @param string $studyId
+     * @param bool $forceRun
      *
      * @return Dispatched
      *
      * @throws \Throwable
      */
-    public function runJob(ReportJob $job, string $studyId = 'Clinspire', bool $forceRun = false)
+    public function runJob(ReportJob $job, string $studyId = 'Clinspire', bool $statusJob, bool $forceRun = false)
     {
         $report = $job->report;
         if ($forceRun === false && $report !== null && $report->active === false) {
@@ -92,17 +93,17 @@ class Dispatcher
             throw new \RuntimeException('Unable to run the designated job, because the job is in state "' . $job->status . '".');
         }
 
-        $request = RequestFactory::createRequestByJob($job, $studyId);
-
+        $originalType = $job->type;
         $job->status = ReportJob::STATUS_RUNNING;
         $job->async = $this->async;
         $job->updated_by = -2;
-        $job->request = $request->toArray();
-        $job->started_at = Carbon::now();
-        $job->finished_at = null;
         $job->response = null;
         $job->messages = null;
-        $job->saveOrFail();
+        if ($statusJob === true) {
+            $job->type = Request::JOB_TYPE_STATUS; // change the type for a status request
+        }
+        $request = RequestFactory::createRequestByJob($job, $studyId);
+        $job->request = $request->toArray();
 
         $response = null;
         $successfullyDispatched = false;
@@ -139,19 +140,15 @@ class Dispatcher
                             $exitCode = $response->getExitCode();
                             $errors = $response->getErrors();
                             $finished = true;
-                        } else {
-                            if (!$this->isStatusEmpty($response->getStatus(), 'queue') && !$this->isStatusEmpty($response->getStatus(), 'start')) {
-                                $job->status = ReportJob::STATUS_RUNNING;
-
-                                if ($this->async === true) {
-                                    $finished = true;
-                                }
-                            }
-
-                            if (!$this->isStatusEmpty($response->getStatus())) {
-                                $job->status = ReportJob::STATUS_FINISHED;
-                                $finished = true;
-                            }
+                        } elseif (!$this->isStatusEmpty($response->getStatus(), 'end')) {
+                            $job->status = ReportJob::STATUS_FINISHED;
+                            $finished = true;
+                        } elseif (!$this->isStatusEmpty($response->getStatus(), 'start')) {
+                            $job->status = ReportJob::STATUS_RUNNING;
+                            $finished = $this->async === true ? true : false;
+                        } elseif (!$this->isStatusEmpty($response->getStatus(), 'queue')) {
+                            $job->status = ReportJob::STATUS_QUEUED;
+                            $finished = $this->async === true ? true : false;
                         }
                         break;
                 }
@@ -171,16 +168,27 @@ class Dispatcher
             }
         }
 
-        if ($job->status === ReportJob::STATUS_FINISHED || $job->status === ReportJob::STATUS_FAILED) {
-            $job->finished_at = Carbon::now();
+        $jobStatus = $response->getStatus();
+        // update the timestamps according to the status from the response.
+        if (!$this->isStatusEmpty($jobStatus, "start") ){
+            $job->started_at = Carbon::parse($jobStatus['start']);
         }
+        if (!$this->isStatusEmpty($jobStatus, "end")) {
+            $job->finished_at = Carbon::parse($jobStatus['end'], "Europe/London");
+        } elseif (!$this->isStatusEmpty($jobStatus, "stop")) {
+            $job->finished_at = Carbon::parse($jobStatus['stop']);
+        }
+        if ($statusJob === true) {
+            $job->type = $originalType;
+        }
+        $job->updated_at = Carbon::now();
         $job->saveOrFail();
 
         return new Dispatched($successfullyDispatched, $response, $exitCode, $errors);
     }
 
     /**
-     * @param array  $status
+     * @param array $status
      * @param string $switch
      *
      * @return bool

@@ -55,6 +55,7 @@ class ReportJob extends EloquentModel
 
     public const STATUS_UNKNOWN = 'unknown';
     public const STATUS_CREATED = 'created';
+    public const STATUS_QUEUED = 'queued';
     public const STATUS_RUNNING = 'running';
     public const STATUS_FINISHED = 'finished';
     public const STATUS_FAILED = 'failed';
@@ -141,5 +142,22 @@ class ReportJob extends EloquentModel
             $reportMetaData,
             Arr::wrap($this->metaData)
         );
+    }
+
+    public function getFlatArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'uuid' => $this->uuid,
+            'report_id' => $this->report_id,
+            'institute_id' => $this->institute_id,
+            'type' => $this->type,
+            'status' => $this->status,
+            'created_at' => $this->created_at,
+            'created_by' => $this->created_by,
+            'started_at' => $this->started_at,
+            'finished_at' => $this->finished_at,
+            'updated_at' => $this->updated_at,
+        ];
     }
 }

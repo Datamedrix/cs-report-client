@@ -214,8 +214,9 @@ class Report extends EloquentModel
         if ($this->isRReport()) {
             return array_merge(
                 $common,
+                // j.moser: added because of "PHP Notice:  Undefined index:" when dispatching reports in report center
                 [
-                    'comment' => $this->configuration['comment'],
+                    'comment' => $this->configuration['comment'] ?? null,
                     'script' => [$this->configuration['file_name']] ?? [],
                     'outputType' => $this->configuration['output_type'] ?? null,
                     'selectedPackages' => $this->configuration['selectedPackage'] ?? [],
@@ -265,36 +266,15 @@ class Report extends EloquentModel
                 case 'script':
                     $configuration['file_name'] = $file['name'];
                     break;
-                case 'uploadPackage':
+// (DKMSCOBI-378) Update R-Service: use renv: removing ui-elements for renv adaptations! j.moser
+/*                case 'uploadPackage':
                     $configuration['packages']['source'] = [$file['name']];
-                    break;
+                    break;*/
                 default:
                     break;
             }
         }
 
         return $configuration;
-    }
-
-    /**
-     * Get the  last job associated with the report.
-     */
-    public function getLastJob()
-    {
-        return $this->hasOne(ReportJob::class)->where("report_id", "=", $this->id)->latest()->first();
-    }
-
-    /**
-     * Get the last finished or failed (if not a build job) job associated with the report.
-     */
-    public function getLastFinishedJob()
-    {
-        return $this->hasOne(ReportJob::class)
-            ->where("report_id", "=", $this->id)
-            ->where("status", "=", "finished")
-            ->orWhere(function ($query){
-                $query->where("status", "=", "failed")->where("type", "!=", "build");
-            })
-            ->latest()->first();
     }
 }

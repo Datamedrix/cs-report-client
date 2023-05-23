@@ -1,10 +1,7 @@
 <?php
 
-declare(strict_types=1);
-
 namespace DMX\Clinspire\Report\Client\Models;
 
-use Closure;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Contracts\Support\Arrayable;
@@ -38,35 +35,35 @@ use DMX\Clinspire\Report\Client\Exceptions\FilePermissionException;
  *
  * Methods
  *
- * @method static Report|null         find(int $id, array $columns = ['*'])
- * @method static Report              findOrFail(int $id, array $columns = ['*'])
- * @method static Report              findOrNew(int $id, array $columns = ['*'])
+ * @method static Report|null find(int $id, array $columns = ['*'])
+ * @method static Report findOrFail(int $id, array $columns = ['*'])
+ * @method static Report findOrNew(int $id, array $columns = ['*'])
  * @method static Collection|Report[] findMany(Arrayable|array $ids, array $columns = ['*'])
- * @method static Report              firstOrNew(array $attributes, array $values = [])
- * @method static Report              firstOrCreate(array $attributes, array $values = [])
- * @method static Report              firstOrFail(array $columns = ['*'])
- * @method static Report              firstOr(array $columns = ['*'], Closure $callback = null)
- * @method static Report              updateOrCreate(array $attributes, array $values = [])
+ * @method static Report firstOrNew(array $attributes, array $values = [])
+ * @method static Report firstOrCreate(array $attributes, array $values = [])
+ * @method static Report firstOrFail(array $columns = ['*'])
+ * @method static Report firstOr(array $columns = ['*'], \Closure $callback = null)
+ * @method static Report updateOrCreate(array $attributes, array $values = [])
  */
 class Report extends EloquentModel
 {
     use HasAdditionalUUID;
 
-    public const STATUS_DRAFT = 'draft';
-    public const STATUS_PREPARED = 'prepared';
-    public const STATUS_BUILDING = 'building';
-    public const STATUS_READY = 'ready';
-    public const STATUS_FAILED = 'failed';
+    const STATUS_DRAFT = 'draft';
+    const STATUS_PREPARED = 'prepared';
+    const STATUS_BUILDING = 'building';
+    const STATUS_READY = 'ready';
+    const STATUS_FAILED = 'failed';
 
-    public const LANG_R = 'R';
-    public const LANG_SQL = 'SQL';
+    const LANG_R = 'R';
+    const LANG_SQL = 'SQL';
 
-    public const OUTPUT_CSV = 'csv';
-    public const OUTPUT_PDF = 'pdf';
-    public const OUTPUT_HTML = 'html';
-    public const OUTPUT_ZIP = 'zip';
+    const OUTPUT_CSV = 'csv';
+    const OUTPUT_PDF = 'pdf';
+    const OUTPUT_HTML = 'html';
+    const OUTPUT_ZIP = 'zip';
 
-    public const availableOutputTypes = [
+    const availableOutputTypes = [
         self::OUTPUT_CSV,
         self::OUTPUT_PDF,
         self::OUTPUT_HTML,
@@ -103,7 +100,7 @@ class Report extends EloquentModel
     public $timestamps = true;
 
     /**
-     * @return HasMany
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function jobs(): HasMany
     {
@@ -178,6 +175,29 @@ class Report extends EloquentModel
         ;*/
 
         return ReportJob::find($this->last_build_job_id);
+    }
+    /**
+     * Get the the last job associated with the report.
+     */
+    public function getLastJob()
+    {
+        return $this->hasOne(ReportJob::class)->where("report_id", "=", $this->id)->latest()->first();
+    }
+
+    /**
+     * Get the last finished or failed (if not a build job) job associated with the report.
+     *
+     * @return \Illuminate\Database\Eloquent\Builder|EloquentModel|\Illuminate\Database\Eloquent\Relations\HasOne|object|null
+     */
+    public function getLastFinishedJob()
+    {
+        return $this->hasOne(ReportJob::class)
+            ->where("report_id", "=", $this->id)
+            ->where("status", "=", "finished")
+            ->orWhere(function ($query){
+                $query->where("status", "=", "failed")->where("type", "!=", "build");
+            })
+            ->latest()->first();
     }
 
     /**
@@ -267,9 +287,9 @@ class Report extends EloquentModel
                     $configuration['file_name'] = $file['name'];
                     break;
 // (DKMSCOBI-378) Update R-Service: use renv: removing ui-elements for renv adaptations! j.moser
-/*                case 'uploadPackage':
-                    $configuration['packages']['source'] = [$file['name']];
-                    break;*/
+                /*                case 'uploadPackage':
+                                    $configuration['packages']['source'] = [$file['name']];
+                                    break;*/
                 default:
                     break;
             }

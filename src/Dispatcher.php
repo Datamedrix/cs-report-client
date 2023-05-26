@@ -63,7 +63,7 @@ class Dispatcher
     /**
      * @return WebSocketClient
      */
-    protected function wsClient(): WebSocketClient
+    public function wsClient(): WebSocketClient
     {
         if ($this->wsClient === null) {
             $this->wsClient =

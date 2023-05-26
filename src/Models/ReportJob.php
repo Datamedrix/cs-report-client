@@ -144,6 +144,11 @@ class ReportJob extends EloquentModel
         );
     }
 
+    /**
+     * Return object as array
+     *
+     * @return array
+     */
     public function getFlatArray(): array
     {
         return [

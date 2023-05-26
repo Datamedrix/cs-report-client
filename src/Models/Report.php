@@ -177,21 +177,23 @@ class Report extends EloquentModel
         return ReportJob::find($this->last_build_job_id);
     }
     /**
-     * Get the the last job associated with the report.
+     * Get the last job associated with the report.
+     *
+     * @return object|null
      */
-    public function getLastJob()
+    public function getLastJob() : ?ReportJob
     {
-        return $this->hasOne(ReportJob::class)->where("report_id", "=", $this->id)->latest()->first();
+        return ReportJob::query()->where("report_id", "=", $this->id)->latest()->first();
     }
 
     /**
      * Get the last finished or failed (if not a build job) job associated with the report.
      *
-     * @return \Illuminate\Database\Eloquent\Builder|EloquentModel|\Illuminate\Database\Eloquent\Relations\HasOne|object|null
+     * @return object|null
      */
-    public function getLastFinishedJob()
+    public function getLastFinishedJob() : ?ReportJob
     {
-        return $this->hasOne(ReportJob::class)
+        return ReportJob::query()
             ->where("report_id", "=", $this->id)
             ->where("status", "=", "finished")
             ->orWhere(function ($query){
@@ -234,7 +236,7 @@ class Report extends EloquentModel
         if ($this->isRReport()) {
             return array_merge(
                 $common,
-                // j.moser: added because of "PHP Notice:  Undefined index:" when dispatching reports in report center
+                // note-20230526: added because of "PHP Notice:  Undefined index:" when dispatching reports in report center
                 [
                     'comment' => $this->configuration['comment'] ?? null,
                     'script' => [$this->configuration['file_name']] ?? [],

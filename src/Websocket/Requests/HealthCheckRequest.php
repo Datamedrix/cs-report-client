@@ -16,11 +16,6 @@ class HealthCheckRequest extends Request
      */
     public function __construct(?string $reportName = null, array $metaData = [])
     {
-        parent::__construct("health_check", self::JOB_TYPE_HEALT_CHECK, "health_check", "health_check",
-            [
-                'language' => "R",
-                'language_version' => "4.3.0",
-            ]
-        );
+        parent::__construct("health_check", self::JOB_TYPE_HEALT_CHECK, "health_check", "health_check", $metaData);
     }
 }

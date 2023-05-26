@@ -6,16 +6,17 @@ use Carbon\Carbon;
 
 class Request extends AMessage
 {
-    public const JOB_TYPE_BUILD = 'build';
-    public const JOB_TYPE_PACKAGES = 'packages';
-    public const JOB_TYPE_START = 'start';
-    public const JOB_TYPE_STATUS = 'status';
-    public const JOB_TYPE_STOP = 'stop';
-    public const JOB_TYPE_DELETE_JOB = 'delete-job';
-    public const JOB_TYPE_DELETE_IMAGE = 'delete-image';
-    public const JOB_TYPE_CSV2RDS = 'csv2rds';
+    const JOB_TYPE_BUILD = 'build';
+    const JOB_TYPE_PACKAGES = 'packages';
+    const JOB_TYPE_START = 'start';
+    const JOB_TYPE_STATUS = 'status';
+    const JOB_TYPE_STOP = 'stop';
+    const JOB_TYPE_DELETE_JOB = 'delete-job';
+    const JOB_TYPE_DELETE_IMAGE = 'delete-image';
+    const JOB_TYPE_CSV2RDS = 'csv2rds';
+    const JOB_TYPE_HEALT_CHECK = 'health-check';
 
-    public const availableJobTypes = [
+    const availableJobTypes = [
         self::JOB_TYPE_BUILD,
         self::JOB_TYPE_PACKAGES,
         self::JOB_TYPE_START,
@@ -24,6 +25,7 @@ class Request extends AMessage
         self::JOB_TYPE_DELETE_JOB,
         self::JOB_TYPE_DELETE_IMAGE,
         self::JOB_TYPE_CSV2RDS,
+        self::JOB_TYPE_HEALT_CHECK
     ];
 
     /**

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DMX\Clinspire\Report\Client\Websocket;
 
 use DMX\Clinspire\Report\Client\Models\ReportJob;
+use DMX\Clinspire\Report\Client\Websocket\Requests\HealthCheckRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\StopRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\BuildRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\StartRequest;
@@ -51,6 +52,8 @@ class RequestFactory
             case Request::JOB_TYPE_CSV2RDS:
                 return new Request($jobId, Request::JOB_TYPE_CSV2RDS, $studyId, $reportName, $metaData);
                 break;
+            case Request::JOB_TYPE_HEALT_CHECK:
+                return new HealthCheckRequest();
             default:
                 throw new \BadMethodCallException('The designated job type "' . $jobType . '" is not recognised.');
                 break;

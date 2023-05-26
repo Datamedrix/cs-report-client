@@ -94,7 +94,7 @@ class Dispatcher
         }
 
         $originalType = $job->type;
-        $job->status = ReportJob::STATUS_RUNNING;
+        $job->status = ReportJob::STATUS_QUEUED;
         $job->async = $this->async;
         $job->updated_by = -2;
         $job->response = null;
@@ -167,16 +167,19 @@ class Dispatcher
                 // ignore right now
             }
         }
-
-        $jobStatus = $response->getStatus();
-        // update the timestamps according to the status from the response.
-        if (!$this->isStatusEmpty($jobStatus, "start") ){
-            $job->started_at = Carbon::parse($jobStatus['start']);
-        }
-        if (!$this->isStatusEmpty($jobStatus, "end")) {
-            $job->finished_at = Carbon::parse($jobStatus['end'], "Europe/London");
-        } elseif (!$this->isStatusEmpty($jobStatus, "stop")) {
-            $job->finished_at = Carbon::parse($jobStatus['stop']);
+        if (empty($response)){
+            $job->status = ReportJob::STATUS_UNKNOWN;
+        } else {
+            $jobStatus = $response->getStatus();
+            // update the timestamps according to the status from the response.
+            if (!$this->isStatusEmpty($jobStatus, "start") ){
+                $job->started_at = Carbon::parse($jobStatus['start']);
+            }
+            if (!$this->isStatusEmpty($jobStatus, "end")) {
+                $job->finished_at = Carbon::parse($jobStatus['end']);
+            } elseif (!$this->isStatusEmpty($jobStatus, "stop")) {
+                $job->finished_at = Carbon::parse($jobStatus['stop']);
+            }
         }
         if ($statusJob === true) {
             $job->type = $originalType;

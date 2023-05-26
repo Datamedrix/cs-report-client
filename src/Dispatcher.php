@@ -136,7 +136,10 @@ class Dispatcher
 
                         if ($response->hasErrors()) {
                             $job->status = ReportJob::STATUS_FAILED;
-                            $job->messages = implode(' | ', $response->getErrors());
+                            foreach ($response->getErrors() as $msg) {
+                                // array with timestamp, message to string
+                                $job->messages[] = implode(' - ', $msg);
+                            }
                             $exitCode = $response->getExitCode();
                             $errors = $response->getErrors();
                             $finished = true;

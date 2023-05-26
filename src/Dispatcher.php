@@ -82,7 +82,7 @@ class Dispatcher
      *
      * @throws \Throwable
      */
-    public function runJob(ReportJob $job, string $studyId = 'Clinspire', bool $statusJob, bool $forceRun = false)
+    public function runJob(ReportJob $job, string $studyId = 'Clinspire', bool $forceRun = false,  bool $runAsStatusRequest = false)
     {
         $report = $job->report;
         if ($forceRun === false && $report !== null && $report->active === false) {
@@ -99,7 +99,7 @@ class Dispatcher
         $job->updated_by = -2;
         $job->response = null;
         $job->messages = null;
-        if ($statusJob === true) {
+        if ($runAsStatusRequest === true) {
             $job->type = Request::JOB_TYPE_STATUS; // change the type for a status request
         }
         $request = RequestFactory::createRequestByJob($job, $studyId);
@@ -181,7 +181,7 @@ class Dispatcher
                 $job->finished_at = Carbon::parse($jobStatus['stop']);
             }
         }
-        if ($statusJob === true) {
+        if ($runAsStatusRequest === true) {
             $job->type = $originalType;
         }
         $job->updated_at = Carbon::now();

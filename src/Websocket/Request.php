@@ -25,7 +25,7 @@ class Request extends AMessage
         self::JOB_TYPE_DELETE_JOB,
         self::JOB_TYPE_DELETE_IMAGE,
         self::JOB_TYPE_CSV2RDS,
-        self::JOB_TYPE_HEALT_CHECK
+        self::JOB_TYPE_HEALT_CHECK,
     ];
 
     /**

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace DMX\Clinspire\Report\Client;
 
 use Carbon\Carbon;
-use DMX\Clinspire\Report\Client\Websocket\Request;
 use Illuminate\Support\Arr;
 use WebSocket\Client as WebSocketClient;
 use DMX\Clinspire\Report\Client\Models\ReportJob;
+use DMX\Clinspire\Report\Client\Websocket\Request;
 use DMX\Clinspire\Report\Client\Handling\Dispatched;
 use DMX\Clinspire\Report\Client\Websocket\RequestFactory;
 use DMX\Clinspire\Report\Client\Websocket\ResponseFactory;
@@ -75,14 +75,15 @@ class Dispatcher
 
     /**
      * @param ReportJob $job
-     * @param string $studyId
-     * @param bool $forceRun
+     * @param string    $studyId
+     * @param bool      $forceRun
+     * @param bool      $runAsStatusRequest
      *
      * @return Dispatched
      *
      * @throws \Throwable
      */
-    public function runJob(ReportJob $job, string $studyId = 'Clinspire', bool $forceRun = false,  bool $runAsStatusRequest = false)
+    public function runJob(ReportJob $job, string $studyId = 'Clinspire', bool $forceRun = false, bool $runAsStatusRequest = false)
     {
         $report = $job->report;
         if ($forceRun === false && $report !== null && $report->active === false) {
@@ -170,17 +171,17 @@ class Dispatcher
                 // ignore right now
             }
         }
-        if (empty($response)){
+        if (empty($response)) {
             $job->status = ReportJob::STATUS_UNKNOWN;
         } else {
             $jobStatus = $response->getStatus();
             // update the timestamps according to the status from the response.
-            if (!$this->isStatusEmpty($jobStatus, "start") ){
+            if (!$this->isStatusEmpty($jobStatus, 'start')) {
                 $job->started_at = Carbon::parse($jobStatus['start']);
             }
-            if (!$this->isStatusEmpty($jobStatus, "end")) {
+            if (!$this->isStatusEmpty($jobStatus, 'end')) {
                 $job->finished_at = Carbon::parse($jobStatus['end']);
-            } elseif (!$this->isStatusEmpty($jobStatus, "stop")) {
+            } elseif (!$this->isStatusEmpty($jobStatus, 'stop')) {
                 $job->finished_at = Carbon::parse($jobStatus['stop']);
             }
         }
@@ -194,7 +195,7 @@ class Dispatcher
     }
 
     /**
-     * @param array $status
+     * @param array  $status
      * @param string $switch
      *
      * @return bool

@@ -176,14 +176,15 @@ class Report extends EloquentModel
 
         return ReportJob::find($this->last_build_job_id);
     }
+
     /**
      * Get the last job associated with the report.
      *
      * @return object|null
      */
-    public function getLastJob() : ?ReportJob
+    public function getLastJob(): ?ReportJob
     {
-        return ReportJob::query()->where("report_id", "=", $this->id)->latest()->first();
+        return ReportJob::query()->where('report_id', '=', $this->id)->latest()->first();
     }
 
     /**
@@ -191,13 +192,13 @@ class Report extends EloquentModel
      *
      * @return object|null
      */
-    public function getLastFinishedJob() : ?ReportJob
+    public function getLastFinishedJob(): ?ReportJob
     {
         return ReportJob::query()
-            ->where("report_id", "=", $this->id)
-            ->where("status", "=", "finished")
-            ->orWhere(function ($query){
-                $query->where("status", "=", "failed")->where("type", "!=", "build");
+            ->where('report_id', '=', $this->id)
+            ->where('status', '=', 'finished')
+            ->orWhere(function ($query) {
+                $query->where('status', '=', 'failed')->where('type', '!=', 'build');
             })
             ->latest()->first();
     }

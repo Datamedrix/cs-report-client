@@ -145,7 +145,7 @@ class ReportJob extends EloquentModel
     }
 
     /**
-     * Return object as array
+     * Return object as array.
      *
      * @return array
      */

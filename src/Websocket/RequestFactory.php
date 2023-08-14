@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace DMX\Clinspire\Report\Client\Websocket;
 
 use DMX\Clinspire\Report\Client\Models\ReportJob;
-use DMX\Clinspire\Report\Client\Websocket\Requests\HealthCheckRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\StopRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\BuildRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\StartRequest;
@@ -13,6 +12,7 @@ use DMX\Clinspire\Report\Client\Websocket\Requests\StatusRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\PackagesRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\DeleteJobRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\DeleteImageRequest;
+use DMX\Clinspire\Report\Client\Websocket\Requests\HealthCheckRequest;
 
 class RequestFactory
 {

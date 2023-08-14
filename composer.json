@@ -35,9 +35,9 @@
         }
     },
     "scripts": {
-        "test": "vendor/bin/phpunit",
-        "style-fix": "vendor/bin/php-cs-fixer fix",
-        "style-check": "vendor/bin/php-cs-fixer fix --dry-run --using-cache=no"
+        "test": "@php vendor/bin/phpunit",
+        "style-fix": "@php vendor/bin/php-cs-fixer fix",
+        "style-check": "@php vendor/bin/php-cs-fixer fix --dry-run --using-cache=no"
     },
     "config": {
         "preferred-install": "dist"

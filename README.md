@@ -6,7 +6,7 @@ The client library to use the Clinspire Report Service.
 
 * PHP >= 7.4.1
 * Composer >= 1.8
-
+*
 ## Development - Getting Started
 
 See the [CONTRIBUTING](CONTRIBUTING.md) file.

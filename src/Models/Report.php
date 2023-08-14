@@ -178,6 +178,32 @@ class Report extends EloquentModel
     }
 
     /**
+     * Get the last job associated with the report.
+     *
+     * @return object|null
+     */
+    public function getLastJob(): ?ReportJob
+    {
+        return ReportJob::query()->where('report_id', '=', $this->id)->latest()->first();
+    }
+
+    /**
+     * Get the last finished or failed (if not a build job) job associated with the report.
+     *
+     * @return object|null
+     */
+    public function getLastFinishedJob(): ?ReportJob
+    {
+        return ReportJob::query()
+            ->where('report_id', '=', $this->id)
+            ->where('status', '=', 'finished')
+            ->orWhere(function ($query) {
+                $query->where('status', '=', 'failed')->where('type', '!=', 'build');
+            })
+            ->latest()->first();
+    }
+
+    /**
      * Returns a flat array of model instance for dxForm in DMC.
      *
      * @return array
@@ -211,8 +237,9 @@ class Report extends EloquentModel
         if ($this->isRReport()) {
             return array_merge(
                 $common,
+                // note-20230526: added because of "PHP Notice:  Undefined index:" when dispatching reports in report center
                 [
-                    'comment' => $this->configuration['comment'],
+                    'comment' => $this->configuration['comment'] ?? null,
                     'script' => [$this->configuration['file_name']] ?? [],
                     'outputType' => $this->configuration['output_type'] ?? null,
                     'selectedPackages' => $this->configuration['selectedPackage'] ?? [],
@@ -262,9 +289,10 @@ class Report extends EloquentModel
                 case 'script':
                     $configuration['file_name'] = $file['name'];
                     break;
-                case 'uploadPackage':
-                    $configuration['packages']['source'] = [$file['name']];
-                    break;
+// (DKMSCOBI-378) Update R-Service: use renv: removing ui-elements for renv adaptations! j.moser
+                /*                case 'uploadPackage':
+                                    $configuration['packages']['source'] = [$file['name']];
+                                    break;*/
                 default:
                     break;
             }

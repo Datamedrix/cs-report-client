@@ -14,6 +14,7 @@ class Request extends AMessage
     const JOB_TYPE_DELETE_JOB = 'delete-job';
     const JOB_TYPE_DELETE_IMAGE = 'delete-image';
     const JOB_TYPE_CSV2RDS = 'csv2rds';
+    const JOB_TYPE_HEALT_CHECK = 'health-check';
 
     const availableJobTypes = [
         self::JOB_TYPE_BUILD,
@@ -24,6 +25,7 @@ class Request extends AMessage
         self::JOB_TYPE_DELETE_JOB,
         self::JOB_TYPE_DELETE_IMAGE,
         self::JOB_TYPE_CSV2RDS,
+        self::JOB_TYPE_HEALT_CHECK,
     ];
 
     /**
@@ -37,7 +39,7 @@ class Request extends AMessage
      */
     public function __construct(string $jobId, string $jobType, string $studyId, ?string $reportName = null, array $metaData = [])
     {
-        $jobType = trim((string) $jobType);
+        $jobType = trim($jobType);
         if (!in_array($jobType, self::availableJobTypes)) {
             throw new \BadMethodCallException('The designated job type "' . $jobType . '" is not recognised.');
         }

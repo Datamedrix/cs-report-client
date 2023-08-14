@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace DMX\Clinspire\Report\Client\Websocket;
 
 use Illuminate\Support\Arr;
@@ -60,7 +62,7 @@ abstract class AMessage implements Jsonable, Arrayable
      * @param array       $metaData
      * @param int|null    $instituteId
      */
-    public function __construct(string $jobId, string $jobType, string $studyId, ?string $reportName = null, array $metaData = [], $instituteId = null)
+    public function __construct(string $jobId, string $jobType, string $studyId, ?string $reportName = null, array $metaData = [], ?int $instituteId = null)
     {
         $this
             ->setJobId($jobId)
@@ -119,7 +121,7 @@ abstract class AMessage implements Jsonable, Arrayable
      */
     public function setStudyId(string $studyId): self
     {
-        $this->studyId = trim((string) $studyId);
+        $this->studyId = trim($studyId);
 
         return $this;
     }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace DMX\Clinspire\Report\Client\Websocket\Requests;
 
 use DMX\Clinspire\Report\Client\Websocket\Request;

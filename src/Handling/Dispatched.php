@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace DMX\Clinspire\Report\Client\Handling;
 
 use DMX\Clinspire\Report\Client\Websocket\Response;
@@ -29,10 +31,10 @@ class Dispatched
     /**
      * Dispatched constructor.
      *
-     * @param $finished
+     * @param bool          $finished
      * @param Response|null $response
-     * @param $exitCode
-     * @param array $errors
+     * @param int           $exitCode
+     * @param array         $errors
      */
     public function __construct(bool $finished, Response $response = null, int $exitCode = 0, array $errors = [])
     {

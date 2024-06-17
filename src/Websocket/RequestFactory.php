@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace DMX\Clinspire\Report\Client\Websocket;
 
 use DMX\Clinspire\Report\Client\Models\ReportJob;
@@ -10,6 +12,7 @@ use DMX\Clinspire\Report\Client\Websocket\Requests\StatusRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\PackagesRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\DeleteJobRequest;
 use DMX\Clinspire\Report\Client\Websocket\Requests\DeleteImageRequest;
+use DMX\Clinspire\Report\Client\Websocket\Requests\HealthCheckRequest;
 
 class RequestFactory
 {
@@ -22,7 +25,7 @@ class RequestFactory
      *
      * @return Request|BuildRequest|PackagesRequest|StartRequest|StatusRequest
      */
-    public static function createRequest(string $jobId, string $jobType, string $studyId = 'Clinspire', ?string $reportName = null, array $metaData = [])
+    public static function createRequest(string $jobId, string $jobType, string $studyId = 'Clinspire', ?string $reportName = null, array $metaData = []): Request
     {
         switch (trim($jobType)) {
             case Request::JOB_TYPE_BUILD:
@@ -49,6 +52,8 @@ class RequestFactory
             case Request::JOB_TYPE_CSV2RDS:
                 return new Request($jobId, Request::JOB_TYPE_CSV2RDS, $studyId, $reportName, $metaData);
                 break;
+            case Request::JOB_TYPE_HEALT_CHECK:
+                return new HealthCheckRequest();
             default:
                 throw new \BadMethodCallException('The designated job type "' . $jobType . '" is not recognised.');
                 break;
@@ -61,7 +66,7 @@ class RequestFactory
      *
      * @return Request
      */
-    public static function createRequestByJob(ReportJob $job, $studyId = 'Clinspire')
+    public static function createRequestByJob(ReportJob $job, string $studyId = 'Clinspire'): Request
     {
         return self::createRequest(
             $job->uuid,
